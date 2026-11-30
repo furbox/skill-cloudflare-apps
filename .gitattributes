@@ -1,0 +1,8 @@
+# Normaliza los finales de línea al hacer checkout: sin esto, en Windows con core.autocrlf=true los scripts se convierten a CRLF y bash falla.
+* text=auto
+# Los scripts deben quedar siempre con LF para que bash los ejecute en cualquier plataforma.
+*.sh text eol=lf
+# La documentación usa LF para que los diffs sean estables entre Windows y Unix.
+*.md text eol=lf
+# Los archivos de configuración de Wrangler usan LF igual que el resto del repo.
+*.jsonc text eol=lf

@@ -1,0 +1,17 @@
+{
+  "name": "<nombre>",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "test": "bun test",
+    "db:migrate": "wrangler d1 migrations apply <nombre-db> --local",
+    "db:migrate:remote": "wrangler d1 migrations apply <nombre-db> --remote"
+  },
+  "dependencies": {
+    "hono": "latest"
+  },
+  "devDependencies": {
+    "wrangler": "latest"
+  }
+}

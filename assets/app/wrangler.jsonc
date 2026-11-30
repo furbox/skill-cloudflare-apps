@@ -1,0 +1,20 @@
+{
+  // Configuración del Worker de la app (Hono + D1).
+  // Reemplazar <nombre> y <nombre-db>; el database_id queda pendiente.
+  "name": "<nombre>",
+  "main": "src/index.js",
+  // Fecha de compatibilidad del runtime (formato AAAA-MM-DD): usar la fecha actual.
+  "compatibility_date": "2026-11-30",
+  // Assets estáticos (Tailwind compilado, HTMX, Alpine, imágenes).
+  "assets": { "directory": "./public" },
+  // Bases D1 enlazadas al Worker.
+  "d1_databases": [
+    {
+      // Binding de la base de datos D1 que usa toda la app.
+      "binding": "DB",
+      "database_name": "<nombre-db>",
+      // pendiente: ejecutar wrangler d1 create <nombre-db> y pegar aquí el ID real.
+      "database_id": "<database-id-pendiente>"
+    }
+  ]
+}

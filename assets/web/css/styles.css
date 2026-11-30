@@ -1,0 +1,10 @@
+/* Estilos propios de la web y destino del CSS compilado de Tailwind.
+   Lo usa index.html mediante el <link> a css/styles.css.
+   Depende del build de Tailwind configurado en el proyecto. */
+
+/* El CSS compilado de Tailwind se genera aquí con el build del proyecto. */
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+}
