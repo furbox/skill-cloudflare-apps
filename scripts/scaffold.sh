@@ -6,6 +6,7 @@
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 SKILL_DIR=$(cd "$SCRIPT_DIR/.." && pwd)
+today=$(date +%F)
 
 error() { printf 'Error: %s\n' "$1" >&2; }
 
@@ -76,8 +77,9 @@ reemplazar_marcadores() {
       -e 's|<nombre-db>|__NOMBRE_DB_RESERVADO__|g' \
       -e "s|<nombre>|$nombre|g" \
       -e 's|&lt;nombre&gt;|'"$nombre"'|g' \
+      -e "s|<fecha-compatibilidad>|$today|g" \
       -e 's|__NOMBRE_DB_RESERVADO__|<nombre-db>|g' \
-      "$archivo" > "$tmp"
+      "$archivo" > "$tmp" || { rm -f "$tmp"; return 1; }
   cat "$tmp" > "$archivo"
   rm -f "$tmp"
 }

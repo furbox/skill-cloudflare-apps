@@ -2,6 +2,8 @@
 
 Casos buenos y malos para fijar tipo, nombre y reporte. Si un caso real no encaja aquí, va a `pruebas.md` como escenario nuevo.
 
+`<ruta-a-la-skill>` es el directorio donde vive la skill (la carpeta `crear-proyecto-cloudflare`, como skill de proyecto o de usuario).
+
 ## Nombres válidos e inválidos
 
 | Nombre | Válido | Por qué |
@@ -27,9 +29,9 @@ Casos buenos y malos para fijar tipo, nombre y reporte. Si un caso real no encaj
 Pedido: "Creá la web de la panadería Los Trigales".
 
 1. Tipo `web`, nombre `web-panaderia-los-trigales` (sin acentos).
-2. `bash .agents/skills/crear-proyecto-cloudflare/scripts/scaffold.sh web web-panaderia-los-trigales` → sale 0 e imprime el árbol.
+2. Pararse en la raíz del proyecto y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web web-panaderia-los-trigales` → sale 0 e imprime el árbol.
 3. Se completan `TAREAS.md` (Objetivo, Tipo, Stack) y `README.md`.
-4. `bash .agents/skills/crear-proyecto-cloudflare/scripts/validar-cabeceras.sh proyectos/web-panaderia-los-trigales` → `Cabeceras OK (N archivos)`.
+4. `bash <ruta-a-la-skill>/scripts/validar-cabeceras.sh proyectos/web-panaderia-los-trigales` → `Cabeceras OK (N archivos)`.
 5. Reporte: árbol creado, códigos de salida 0 y 0, pasos siguientes (`bun install`, `wrangler dev`).
 
 ## Contrajemplos: NO activan la skill

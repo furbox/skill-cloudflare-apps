@@ -3,7 +3,7 @@
   // Reemplazar <nombre> por el nombre del proyecto y ajustar la fecha.
   // El HTML/CSS/JS publicado va a public/.
   "name": "<nombre>",
-  // Fecha de compatibilidad del runtime (formato AAAA-MM-DD): usar la fecha actual.
-  "compatibility_date": "2026-11-30",
+  // Fecha de compatibilidad del runtime: el scaffold pone la fecha actual (formato AAAA-MM-DD).
+  "compatibility_date": "<fecha-compatibilidad>",
   "assets": { "directory": "./public" }
 }

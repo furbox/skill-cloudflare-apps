@@ -9,9 +9,9 @@
     "db:migrate:remote": "wrangler d1 migrations apply <nombre-db> --remote"
   },
   "dependencies": {
-    "hono": "latest"
+    "hono": "4.13.23"
   },
   "devDependencies": {
-    "wrangler": "latest"
+    "wrangler": "4.169.1"
   }
 }

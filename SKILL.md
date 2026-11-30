@@ -41,9 +41,9 @@ Actívate cuando el usuario pida crear, empezar o armar (scaffold) un proyecto w
 
 1. Lee `references/glosario.md`, `references/ejemplos.md` y `references/flujo-de-creacion.md`.
 2. Fija tipo y nombre con el checklist de `docs/cuando-usar-cada-stack.md`; si falta algo, haz una sola pregunta y espera.
-3. Ejecuta `bash scripts/scaffold.sh <tipo> <nombre>` y detente si sale distinto de 0.
+3. En la raíz del proyecto ejecuta `bash <ruta-a-la-skill>/scripts/scaffold.sh <tipo> <nombre>` (`<ruta-a-la-skill>` es el directorio de la skill; crea bajo `$PWD/proyectos`) y detente si sale distinto de 0.
 4. Completa `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md` del proyecto creado.
-5. Ejecuta `bash scripts/validar-cabeceras.sh proyectos/<nombre>` y corrige hasta salir 0 (validar → corregir → re-verificar).
+5. En la raíz del proyecto ejecuta `bash <ruta-a-la-skill>/scripts/validar-cabeceras.sh proyectos/<nombre>` y corrige hasta salir 0 (validar → corregir → re-verificar).
 6. Reporta según `## Output Contract`.
 
 ## Output Contract

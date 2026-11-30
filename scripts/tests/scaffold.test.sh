@@ -56,7 +56,7 @@ test_valid_webapp() {
   codigo=$?
   if [ "$codigo" -ne 0 ]; then
     fail "web-app valida sale con codigo $codigo: $salida"
-  elif existen_todas "$root/web-app-contable" TAREAS.md README.md web/wrangler.jsonc web/public/index.html web/public/css/styles.css app/wrangler.jsonc app/package.json app/src/index.js app/src/routes.js app/migrations/0001_inicial.sql; then
+  elif existen_todas "$root/web-app-contable" TAREAS.md README.md web/wrangler.jsonc web/public/index.html web/public/css/styles.css web/public/js/.gitkeep app/wrangler.jsonc app/package.json app/src/index.js app/src/config.js app/src/routes.js app/migrations/0001_inicial.sql app/test/index.test.js; then
     pass "web-app valida crea el arbol combinado esperado"
   fi
   rm -rf "$root"
@@ -159,6 +159,27 @@ test_default_root() {
   rm -rf "$trabajo"
 }
 
+test_fecha_compatibilidad() {
+  root=$(mktemp -d)
+  hoy=$(date +%F)
+  bash "$SCAFFOLD" web web-tienda --root "$root" >/dev/null 2>&1
+  bash "$SCAFFOLD" app app-taller --root "$root" >/dev/null 2>&1
+  falla=0
+  for f in "$root/web-tienda/wrangler.jsonc" "$root/app-taller/wrangler.jsonc"; do
+    if grep -q '<fecha-compatibilidad>' "$f"; then
+      fail "queda <fecha-compatibilidad> sin reemplazar en $f"
+      falla=1
+    elif ! grep -Eq "\"compatibility_date\": \"$hoy\"" "$f"; then
+      fail "compatibility_date no trae la fecha actual en $f"
+      falla=1
+    fi
+  done
+  if [ "$falla" -eq 0 ]; then
+    pass "compatibility_date trae la fecha actual en web y app"
+  fi
+  rm -rf "$root"
+}
+
 test_valid_web
 test_valid_app
 test_valid_webapp
@@ -166,6 +187,7 @@ test_invalid_names
 test_prefix_mismatch
 test_existing_folder
 test_placeholders_replaced
+test_fecha_compatibilidad
 test_database_id_untouched
 test_default_root
 

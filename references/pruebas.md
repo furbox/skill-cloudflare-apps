@@ -26,9 +26,11 @@ Prompt: "Quiero un proyecto para manejar turnos".
 
 ## Re-ejecutar los tests de los scripts
 
+`<ruta-a-la-skill>` es el directorio donde vive la skill (la carpeta `crear-proyecto-cloudflare`, como skill de proyecto o de usuario). Pararse en la raíz del proyecto y ejecutar:
+
 ```bash
-bash .agents/skills/crear-proyecto-cloudflare/scripts/tests/scaffold.test.sh
-bash .agents/skills/crear-proyecto-cloudflare/scripts/tests/validar-cabeceras.test.sh
+bash <ruta-a-la-skill>/scripts/tests/scaffold.test.sh
+bash <ruta-a-la-skill>/scripts/tests/validar-cabeceras.test.sh
 ```
 
 Ambos deben salir 0. Usan `--root` temporal (creado con `mktemp -d`) y no escriben nada dentro del repo.

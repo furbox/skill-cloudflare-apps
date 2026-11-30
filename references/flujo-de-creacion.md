@@ -3,13 +3,16 @@
 Receta detallada para crear un proyecto con el skill `crear-proyecto-cloudflare`.
 Se lee junto a los documentos del proyecto antes de crear nada: usa `references/docs/` si existe dentro de la skill; si no, `docs/` en la raíz del proyecto actual (`docs/convenciones.md`, `docs/cuando-usar-cada-stack.md`, `docs/stack.md`, `docs/cloudflare-free-tier.md`).
 
-El scaffold de los tipos estándar lo genera `scripts/scaffold.sh`; el agente
+El scaffold de los tipos estándar lo genera el script de la skill; el agente
 solo completa `TAREAS.md` y `README.md` y no crea nada más a mano para esos
-tipos. El scaffold corre con el `$PWD` del proyecto como base: sin `--root` crea bajo `$PWD/proyectos`. La variante Astro (b) sigue manual porque requiere `bun create`.
+tipos. Regla única: pararse en la raíz del proyecto (donde debe crearse
+`proyectos/`) e invocar `bash <ruta-a-la-skill>/scripts/scaffold.sh <tipo> <nombre>`,
+donde `<ruta-a-la-skill>` es el directorio de la skill; sin `--root` crea bajo
+`$PWD/proyectos`. La variante Astro (b) sigue manual porque requiere `bun create`.
 
 ## (a) Web con HTML + Tailwind (por script)
 
-1. Ejecutar `bash scripts/scaffold.sh web web-<nombre>` desde el directorio de la skill (usa el `$PWD` del proyecto como base; agregar `--root <dir>` solo en pruebas).
+1. Pararse en la raíz del proyecto y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web web-<nombre>` (crea bajo `$PWD/proyectos`; agregar `--root <dir>` solo en pruebas).
 2. El script crea `proyectos/web-<nombre>/` con `TAREAS.md`, `README.md`, `wrangler.jsonc`, `public/index.html`, `public/css/styles.css`, `public/js/.gitkeep` y `public/img/.gitkeep`, con los marcadores `<nombre>` ya reemplazados.
 3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
 4. Completar `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md`.
@@ -24,7 +27,7 @@ tipos. El scaffold corre con el `$PWD` del proyecto como base: sin `--root` crea
 
 ## (c) App con Hono + D1 tipo MVC (por script)
 
-1. Ejecutar `bash scripts/scaffold.sh app app-<nombre>` desde el directorio de la skill (usa el `$PWD` del proyecto como base; agregar `--root <dir>` solo en pruebas).
+1. Pararse en la raíz del proyecto y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh app app-<nombre>` (crea bajo `$PWD/proyectos`; agregar `--root <dir>` solo en pruebas).
 2. El script crea `proyectos/app-<nombre>/` con `TAREAS.md`, `README.md`, `wrangler.jsonc`, `package.json`, `src/` (`index.js`, `config.js`, `routes.js`), `migrations/0001_inicial.sql`, `test/index.test.js`, `public/` y las carpetas vacías `src/controllers/`, `src/models/`, `src/views/layouts/`, `src/middleware/`, `src/services/` (con `.gitkeep`), con los marcadores `<nombre>` ya reemplazados.
 3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
 4. Completar `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md`.
@@ -32,7 +35,7 @@ tipos. El scaffold corre con el `$PWD` del proyecto como base: sin `--root` crea
 
 ## (d) Proyecto combinado web-app (por script)
 
-1. Ejecutar `bash scripts/scaffold.sh web-app web-app-<nombre>` desde el directorio de la skill (usa el `$PWD` del proyecto como base; agregar `--root <dir>` solo en pruebas).
+1. Pararse en la raíz del proyecto y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web-app web-app-<nombre>` (crea bajo `$PWD/proyectos`; agregar `--root <dir>` solo en pruebas).
 2. El script crea `proyectos/web-app-<nombre>/` con `TAREAS.md` y `README.md` en la raíz, el layout web bajo `web/` (flujo (a)) y el layout app bajo `app/` (flujo (c)).
 3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
 4. Completar el `TAREAS.md` raíz y el `README.md` raíz.
@@ -54,5 +57,5 @@ tipos. El scaffold corre con el `$PWD` del proyecto como base: sin `--root` crea
 | `<nombre>` | `wrangler.jsonc` (`name`), `package.json` (`name`), `src/routes.js` (texto de bienvenida), `TAREAS.md`, `README.md`, `public/index.html` | Nombre del proyecto con su prefijo (`web-…`, `app-…`, `web-app-…`) |
 | `<nombre-del-proyecto>` | `TAREAS.md`, `README.md` (títulos desde las plantillas) | Nombre del proyecto con su prefijo |
 | `<database-id-pendiente>` | `wrangler.jsonc` de app (`database_id`) | Intacto: ID real tras ejecutar `wrangler d1 create <nombre-db>` (lo hace el usuario) |
-| Fecha de compatibilidad | `wrangler.jsonc` (`compatibility_date`) | Viene del esqueleto; si difiere del día actual, ajustarla a la fecha actual en formato AAAA-MM-DD |
+| Fecha de compatibilidad | `wrangler.jsonc` (`compatibility_date`) | El script la reemplaza por la fecha actual en formato AAAA-MM-DD |
 | `<nombre-db>` | `wrangler.jsonc` de app (`database_name`), script `db:migrate` en `package.json` | Intacto: nombre de la base D1 del proyecto |
