@@ -1,10 +1,10 @@
-# Convenciones de proyectos
+# Project conventions
 
-_Última revisión: 2026-11-30._
+_Last review: 2026-11-30._
 
-## 1. Dónde viven los proyectos
+## 1. Where projects live
 
-Todo proyecto vive dentro de `proyectos/` en la raíz del repo. Nada de proyectos fuera de ahí: ni carpetas sueltas en la raíz, ni un proyecto dentro de otro proyecto.
+Every project lives inside `proyectos/` at the repo root. No projects outside it: no loose folders at the root, no project inside another project.
 
 ```text
 proyectos/
@@ -13,21 +13,21 @@ proyectos/
   web-app-sistema-contable/
 ```
 
-## 2. Nombres
+## 2. Names
 
-Todo proyecto usa un prefijo obligatorio que indica su tipo: `web-` para una web, `app-` para una app, o `web-app-` para los dos cuando son el mismo proyecto. El resto del nombre va en kebab-case, con el nombre del cliente o del proyecto, sin acentos ni espacios.
+Every project uses a mandatory prefix stating its type: `web-` for a website, `app-` for an app, or `web-app-` for both when they are the same project. The rest of the name goes in kebab-case, with the client or project name, no accents or spaces.
 
-| Ejemplo | Correcto | Por qué |
+| Example | Correct | Why |
 |---|---|---|
-| `web-clinica-dental` | Sí | Prefijo `web-` + kebab-case, sin acentos ni espacios. |
-| `app-taller-mecanico` | Sí | Prefijo `app-` + nombre del proyecto en kebab-case. |
-| `web-app-sistema-contable` | Sí | Prefijo `web-app-`: web y app son el mismo proyecto. |
-| `clinica-dental` | No | Le falta el prefijo `web-`, `app-` o `web-app-`. |
-| `web-Clinica Dental` | No | Tiene mayúsculas y espacios; usá kebab-case: `web-clinica-dental`. |
-| `web-clínica-dental` | No | Tiene acento; los nombres van sin acentos. |
-| `app_sistema_contable` | No | Usa guiones bajos; usá guiones medios (kebab-case). |
+| `web-clinica-dental` | Yes | `web-` prefix + kebab-case, no accents or spaces. |
+| `app-taller-mecanico` | Yes | `app-` prefix + project name in kebab-case. |
+| `web-app-sistema-contable` | Yes | `web-app-` prefix: web and app are the same project. |
+| `clinica-dental` | No | Missing the `web-`, `app-` or `web-app-` prefix. |
+| `web-Clinica Dental` | No | Has capitals and spaces; use kebab-case: `web-clinica-dental`. |
+| `web-clínica-dental` | No | Has an accent; names go without accents. |
+| `app_sistema_contable` | No | Uses underscores; use hyphens (kebab-case). |
 
-Un proyecto combinado se ve así. Dentro de `web/` y `app/` ya no se repite el prefijo:
+A combined project looks like this. Inside `web/` and `app/` the prefix is not repeated:
 
 ```text
 proyectos/web-app-sistema-contable/
@@ -35,11 +35,11 @@ proyectos/web-app-sistema-contable/
   app/
 ```
 
-Regla: si el proyecto se divide en dos proyectos distintos, se separa en `web-…` y `app-…` como dos carpetas independientes dentro de `proyectos/`.
+Rule: if the project splits into two distinct projects, separate into `web-…` and `app-…` as two independent folders inside `proyectos/`.
 
-## 3. Estructura de una web
+## 3. Structure of a web
 
-### 3a. Web con HTML + Tailwind
+### 3a. Web with HTML + Tailwind
 
 ```text
 proyectos/web-clinica-dental/
@@ -52,17 +52,17 @@ proyectos/web-clinica-dental/
   TAREAS.md
 ```
 
-| Archivo | Qué hace |
+| File | What it does |
 |---|---|
-| `index.html` | Página principal y punto de entrada de la web. |
-| `css/` | Estilos propios y salida compilada de Tailwind. |
-| `js/` | Scripts de cliente (menús, formularios, Alpine si hace falta). |
-| `img/` | Imágenes y recursos gráficos de la web. |
-| `wrangler.jsonc` | Configuración del deploy con `assets` apuntando a la carpeta publicada. |
-| `README.md` | Documentación mínima del proyecto (ver sección 8). |
-| `TAREAS.md` | Lista de tareas del proyecto; se crea primero (ver sección 7). |
+| `index.html` | Homepage and entry point of the web. |
+| `css/` | Own styles and compiled Tailwind output. |
+| `js/` | Client scripts (menus, forms, Alpine if needed). |
+| `img/` | Web images and graphic assets. |
+| `wrangler.jsonc` | Deploy config with `assets` pointing at the published folder. |
+| `README.md` | Minimum project documentation (see section 8). |
+| `TAREAS.md` | Project task list; created first (see section 7). |
 
-### 3b. Web con Astro en JavaScript
+### 3b. Web with Astro in JavaScript
 
 ```text
 proyectos/web-clinica-dental/
@@ -78,19 +78,19 @@ proyectos/web-clinica-dental/
   TAREAS.md
 ```
 
-| Archivo/carpeta | Qué hace |
+| File/folder | What it does |
 |---|---|
-| `src/pages/` | Páginas y rutas del sitio. |
-| `src/components/` | Componentes reutilizables. |
-| `src/layouts/` | Plantillas que envuelven las páginas. |
-| `src/styles/` | Estilos globales y de Tailwind. |
-| `public/` | Archivos estáticos que se copian tal cual al deploy. |
-| `astro.config.mjs` | Configuración de Astro. |
-| `wrangler.jsonc` | Configuración del deploy con `assets` apuntando a la salida (`dist/`). |
-| `README.md` | Documentación mínima del proyecto (ver sección 8). |
-| `TAREAS.md` | Lista de tareas del proyecto; se crea primero (ver sección 7). |
+| `src/pages/` | Site pages and routes. |
+| `src/components/` | Reusable components. |
+| `src/layouts/` | Templates wrapping the pages. |
+| `src/styles/` | Global and Tailwind styles. |
+| `public/` | Static files copied as is to the deploy. |
+| `astro.config.mjs` | Astro configuration. |
+| `wrangler.jsonc` | Deploy config with `assets` pointing at the output (`dist/`). |
+| `README.md` | Minimum project documentation (see section 8). |
+| `TAREAS.md` | Project task list; created first (see section 7). |
 
-## 4. Estructura de una app (tipo MVC)
+## 4. Structure of an app (MVC style)
 
 ```text
 proyectos/app-taller-mecanico/
@@ -114,55 +114,55 @@ proyectos/app-taller-mecanico/
     services/
 ```
 
-| Archivo/carpeta | Qué hace | Equivalente en PHP/MVC |
+| File/folder | What it does | PHP/MVC equivalent |
 |---|---|---|
-| `src/index.js` | Entrada: crea la app Hono y monta middlewares y rutas. | `public/index.php` / front controller. |
-| `src/config.js` | Constantes y lectura de `env` (D1, R2, claves, entorno). | `config/` de Laravel/Symfony. |
-| `src/routes.js` | Mapea URLs a controladores. | `routes/web.php`. |
-| `src/controllers/` | Reciben el request, llaman a modelos/servicios y eligen la vista. | Controladores. |
-| `src/models/` | Acceso a D1: consultas y validación de datos; siempre filtrando por `tenant_id`. | Modelos. |
-| `src/views/` | Vistas JSX: `layouts/` con el marco común y una carpeta por entidad. | Vistas / Blade / Twig. |
-| `src/middleware/` | Sesión, tenant y protección de rutas. | Middleware. |
-| `src/services/` | Lo que no es ni modelo ni vista: email con Resend, PDFs, cálculos. | Servicios / librerías. |
-| `public/` | Tailwind compilado, `htmx.min.js`, Alpine e imágenes. | `public/` con assets. |
-| `migrations/` | SQL de D1, una migración por cambio de esquema. | Migraciones. |
-| `test/` | Pruebas del proyecto. | `tests/`. |
-| `wrangler.jsonc` | Configuración del Worker, assets y bindings (D1, R2, KV). | Configuración del servidor. |
-| `package.json` | Dependencias y scripts. | `composer.json`. |
+| `src/index.js` | Entry: creates the Hono app and mounts middlewares and routes. | `public/index.php` / front controller. |
+| `src/config.js` | Constants and `env` reading (D1, R2, keys, environment). | `config/` in Laravel/Symfony. |
+| `src/routes.js` | Maps URLs to controllers. | `routes/web.php`. |
+| `src/controllers/` | Receive the request, call models/services and pick the view. | Controllers. |
+| `src/models/` | D1 access: queries and data validation; always filtering by `tenant_id`. | Models. |
+| `src/views/` | JSX views: `layouts/` with the common frame and one folder per entity. | Views / Blade / Twig. |
+| `src/middleware/` | Session, tenant and route protection. | Middleware. |
+| `src/services/` | What is neither model nor view: email with Resend, PDFs, calculations. | Services / libraries. |
+| `public/` | Compiled Tailwind, `htmx.min.js`, Alpine and images. | `public/` with assets. |
+| `migrations/` | D1 SQL, one migration per schema change. | Migrations. |
+| `test/` | Project tests. | `tests/`. |
+| `wrangler.jsonc` | Worker, assets and bindings config (D1, R2, KV). | Server configuration. |
+| `package.json` | Dependencies and scripts. | `composer.json`. |
 
-### Contratos de capas (qué sí y qué no)
+### Layer contracts (what each layer can and cannot do)
 
-| Capa | Sí puede | No puede |
+| Layer | It can | It cannot |
 | --- | --- | --- |
-| `src/routes.js` | Mapear URL → controlador (+ middlewares) | Lógica, SQL, HTML |
-| `src/controllers/` | Orquestar: request → modelo/servicio → vista | SQL directo, HTML inline, lógica reusable (va en servicios) |
-| `src/models/` | Acceso D1 de su entidad, siempre con `tenant_id` | HTTP, vistas, lógica de negocio compleja (va en servicios) |
-| `src/services/` | Lógica reusable compartida (hash, email, cálculos, PDFs) | Request/response, SQL directo (usa modelos), HTML |
-| `src/views/` | Solo presentación con datos listos | Queries, lógica de negocio, acceso a `env` |
-| `src/middleware/` | Transversal: sesión, tenant, auth | Lógica de negocio |
-| `src/config.js` | Leer `env` + constantes | Todo lo demás |
+| `src/routes.js` | Map URL → controller (+ middlewares) | Logic, SQL, HTML |
+| `src/controllers/` | Orchestrate: request → model/service → view | Direct SQL, inline HTML, reusable logic (goes in services) |
+| `src/models/` | D1 access for its entity, always with `tenant_id` | HTTP, views, complex business logic (goes in services) |
+| `src/services/` | Shared reusable logic (hash, email, calculations, PDFs) | Request/response, direct SQL (uses models), HTML |
+| `src/views/` | Presentation only with ready data | Queries, business logic, `env` access |
+| `src/middleware/` | Cross-cutting: session, tenant, auth | Business logic |
+| `src/config.js` | Read `env` + constants | Everything else |
 
-Reuso (DRY): si dos controladores necesitan lo mismo → un servicio; copiar bloques entre archivos está prohibido; el layout compartido va en `views/layouts/` y las clases CSS compartidas en `public/css/styles.css` (mostradas en `public/galeria.html`).
+Reuse (DRY): if two controllers need the same thing → one service; copying blocks between files is forbidden; the shared layout goes in `views/layouts/` and shared CSS classes in `public/css/styles.css` (showcased in `public/galeria.html`).
 
-Bien (el controlador orquesta, el modelo consulta, el servicio envía):
+Good (the controller orchestrates, the model queries, the service sends):
 
 ```js
-// El controlador pide datos al modelo y el envío al servicio.
+// The controller asks the model for data and the service for sending.
 const user = await usuariosModel.porEmail(db, tenantId, email);
 await emailService.enviarBienvenida(user.email);
 return c.html(VistaOk({ user }));
 ```
 
-Mal (SQL dentro del controlador):
+Bad (SQL inside the controller):
 
 ```js
-// NO hacer: el SQL vive en el modelo, no en el controlador.
+// DON'T: SQL lives in the model, not in the controller.
 const user = await db.prepare("SELECT * FROM usuarios WHERE email = ?").bind(email).first();
 ```
 
-Regla de flujo: request → middleware → ruta → controlador → modelo/servicio → vista → respuesta HTML; las capas solo se comunican con sus vecinas según estos contratos.
+Flow rule: request → middleware → route → controller → model/service → view → HTML response; layers only talk to their neighbors under these contracts.
 
-## 5. Estructura combinada
+## 5. Combined structure
 
 ```text
 proyectos/web-app-sistema-contable/
@@ -172,44 +172,44 @@ proyectos/web-app-sistema-contable/
   app/
 ```
 
-`README.md` y `TAREAS.md` viven en la raíz del combinado. `web/` usa la estructura 3a o 3b, y `app/` usa la estructura 4.
+`README.md` and `TAREAS.md` live at the combined root. `web/` uses structure 3a or 3b, and `app/` uses structure 4.
 
-## 6. Documentación
+## 6. Documentation
 
-Todo en español: README, TAREAS, comentarios y nombres de secciones. Nombres de archivos, carpetas, funciones y variables en inglés.
+Everything in English: README, TAREAS, comments and section names. File, folder, function and variable names in English.
 
-Cada archivo de código lleva al inicio una cabecera obligatoria en español, de 2 a 4 líneas: qué hace, de dónde se usa y de qué depende.
+Every code file carries at the top a mandatory header in English, 2 to 4 lines: what it does, where it is used, what it depends on.
 
-Ejemplo para `src/index.js`:
-
-```js
-// Punto de entrada de la app: crea la app Hono y monta middlewares y rutas.
-// Lo usa Wrangler como entrypoint del Worker.
-// Depende de config.js, routes.js y middleware/.
-```
-
-Ejemplo para `src/controllers/clientesController.js`:
+Example for `src/index.js`:
 
 ```js
-// Controlador de clientes: lista, crea y borra clientes del tenant actual.
-// Lo usan las rutas definidas en src/routes.js.
-// Depende de models/clientesModel.js y de views/clientes/.
+// App entry point: creates the Hono app and mounts middlewares and routes.
+// Used by Wrangler as the Worker entrypoint.
+// Depends on config.js, routes.js and middleware/.
 ```
 
-## 7. TAREAS.md primero
+Example for `src/controllers/clientesController.js`:
 
-Al crear un proyecto, lo primero es `TAREAS.md`. Se actualiza en cada cambio: cada tarea nueva o terminada queda registrada ahí antes y después del cambio.
+```js
+// Clients controller: lists, creates and deletes the current tenant's clients.
+// Used by the routes defined in src/routes.js.
+// Depends on models/clientesModel.js and views/clientes/.
+```
 
-Estructura fija, siempre en este orden:
+## 7. TAREAS.md first
 
-Plantilla:
+When creating a project, `TAREAS.md` comes first. It is updated on every change: each new or finished task is recorded there before and after the change.
+
+Fixed structure, always in this order:
+
+Template:
 
 ```markdown
 # Tareas — <nombre-del-proyecto>
 
 ## Objetivo
 
-Qué se quiere lograr con este proyecto, en una o dos frases.
+What the project wants to achieve, in one or two sentences.
 
 ## Tipo
 
@@ -217,34 +217,34 @@ web / app / web-app.
 
 ## Stack
 
-Tecnologías usadas (por ejemplo: HTML + Tailwind, Astro, Hono + D1 + HTMX + Alpine, Resend).
+Technologies used (for example: HTML + Tailwind, Astro, Hono + D1 + HTMX + Alpine, Resend).
 
 ## Tareas
 
-- [ ] Primera tarea pendiente
-- [x] Tarea ya terminada
+- [ ] First pending task
+- [x] Finished task
 
 ## Decisiones
 
-- Fecha + decisión tomada y por qué.
+- Date + decision made and why.
 
 ## Historial de cambios
 
-- 2026-11-30: se creó el proyecto con su TAREAS.md inicial.
+- 2026-11-30: the project was created with its initial TAREAS.md.
 ```
 
-## 8. README.md por proyecto
+## 8. README.md per project
 
-Todo proyecto trae un `README.md` (en el combinado vive en la raíz, ver sección 5) con este mínimo obligatorio:
+Every project ships a `README.md` (in the combined one it lives at the root, see section 5) with this mandatory minimum:
 
-- Qué es el proyecto.
-- Tipo: web, app o web-app.
-- Stack usado.
-- Cómo correrlo en local.
-- Cómo deployar.
-- Estructura de carpetas, con una línea por carpeta.
-- Enlace a `TAREAS.md`.
+- What the project is.
+- Type: web, app or web-app.
+- Stack used.
+- How to run it locally.
+- How to deploy.
+- Folder structure, one line per folder.
+- Link to `TAREAS.md`.
 
-## 9. Relación con el skill
+## 9. Relationship with the skill
 
-El skill `crear-proyecto-cloudflare` (`.agents/skills/crear-proyecto-cloudflare/` ([GitHub](https://github.com/furbox/skill-cloudflare-apps))) aplica estas convenciones al crear un proyecto; criterios para elegir tipo de proyecto en [cuando-usar-cada-stack.md](./cuando-usar-cada-stack.md) y decisiones del stack en [stack.md](./stack.md).
+The `crear-proyecto-cloudflare` skill (`.agents/skills/crear-proyecto-cloudflare/` ([GitHub](https://github.com/furbox/skill-cloudflare-apps))) applies these conventions when creating a project; criteria for choosing a project type in [cuando-usar-cada-stack.md](./cuando-usar-cada-stack.md) and stack decisions in [stack.md](./stack.md).

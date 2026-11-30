@@ -1,6 +1,6 @@
-// Punto de entrada de la app: crea la app Hono y monta las rutas.
-// Lo usa Wrangler como entrypoint del Worker (main = "src/index.js").
-// Depende de ./routes.js para registrar las rutas.
+// App entry point: creates the Hono app and mounts the routes.
+// Used by Wrangler as the Worker entrypoint (main = "src/index.js").
+// Depends on ./routes.js to register the routes.
 import { Hono } from "hono";
 import { registerRoutes } from "./routes.js";
 

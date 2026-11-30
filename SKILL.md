@@ -1,62 +1,62 @@
 ---
 name: crear-proyecto-cloudflare
-description: "Trigger: crear proyecto, nuevo proyecto, crear web, crear app, nuevo proyecto cloudflare, web-nombre, app-nombre, web-app-nombre, scaffold, create project, new project. Crea proyectos web o app de Cloudflare (Workers + Hono + HTMX) dentro de proyectos/ con TAREAS.md primero, estructura tipo MVC y documentación en español; se activa cuando el usuario pide crear o empezar un proyecto, no para deploys ni funcionalidades nuevas."
+description: "Trigger: create project, new project, create website, create app, new Cloudflare project, web-name, app-name, web-app-name, scaffold, start project, crear proyecto, nuevo proyecto, crear web, crear app, nuevo proyecto cloudflare, web-nombre, app-nombre, web-app-nombre, create project, new project. Creates Cloudflare web or app projects (Workers + Hono + HTMX) inside proyectos/ with TAREAS.md first, MVC-style structure and documentation in English; activates when the user asks to create or start a project, not for deploys or new features."
 license: Apache-2.0
 metadata:
   author: gentleman-programming
-  version: "1.1.0"
+  version: "1.2.0"
 ---
 
 ## Activation Contract
 
-Actívate cuando el usuario pida crear un proyecto web o app (scaffold) en este repo. No te actives para deploys, funcionalidades existentes ni archivos sueltos.
+Activate when the user asks to create, start or scaffold a web or app project in this repo. Do not activate for deploys, features in existing projects, or single throwaway files.
 
 ## Hard Rules
 
-1. Crea todo dentro de `proyectos/` porque fuera de ahí nada se despliega ni se documenta.
-2. Aplica `docs/convenciones.md` tal cual porque es el contrato del repo; otra petición del usuario se obedece y se anota en `TAREAS.md` → `## Decisiones`.
-3. Fija el tipo (`web`, `app`, `web-app`) con `docs/cuando-usar-cada-stack.md` porque cada tipo tiene otra estructura; con tipo o nombre faltante, haz una sola pregunta y espera.
-4. Usa prefijo obligatorio + kebab-case sin acentos ni espacios (`web-`, `app-`, `web-app-`) porque el prefijo fija el tipo; si la carpeta existe, detente y reporta.
-5. Crea `TAREAS.md` primero desde `assets/tareas-template.md` porque es la memoria del proyecto y se escribe antes de decidir.
-6. Genera la estructura solo con `scripts/scaffold.sh` porque a mano se omiten archivos (ver `references/flujo-de-creacion.md`).
-7. Pon cabecera en español de 2 a 4 líneas en cada archivo de código porque el lector futuro no tiene el contexto; verifica con `scripts/validar-cabeceras.sh`.
-8. Mantén el stack fijo salvo decisión contraria (ver `docs/stack.md`) porque otro stack rompe los esqueletos.
-9. No ejecutes installs, deploys ni commits ni crees secrets porque son pasos del usuario; deja `bun install` y `wrangler dev` en `README.md`.
-10. Escribe documentación y comentarios en español e identificadores, archivos y carpetas en inglés porque así lo fija `docs/convenciones.md`.
-11. No copies versiones, precios ni límites porque caducan; cita `docs/cloudflare-free-tier.md` y `docs/stack.md`.
-12. Usa siempre `web`, `app`, `web-app`, `scaffold`, `TAREAS.md` y `tenant_id` según `references/glosario.md` porque los sinónimos rompen la activación.
-13. Tras cualquier cambio en la skill (`scripts/`, `assets/`, `references/` o este `SKILL.md`), corre ambas suites en ambas copias (`scripts/tests/scaffold.test.sh` y `scripts/tests/validar-cabeceras.sh` en la skill local y en `skills-dist/`) y exige exit 0 en las cuatro antes de reportar, porque una skill sin verificar distribuye scaffolds rotos.
-14. En apps con datos exige pirámide completa (unit `bun test` + grep bindings-vs-`c.env` + E2E Playwright contra `wrangler dev` local con seed+barrido y screenshots); webs estáticas quedan exentas porque no tienen backend que romper.
-15. Cada ruta que toca D1 la pisa al menos un test con D1 real (cobertura por camino, no por porcentaje) porque los fakes pasan y producción falla.
-16. Nombra la dirección visual antes de dibujar y prohíbe defaults (fondos crema+serif+terracota, todo-en-cards, eyebrows en mayúsculas) porque el default se lee como plantilla.
-17. Verifica todo cambio visual en navegador real con screenshots y revisión del parent antes de reportar, porque el render no se prueba en texto.
-18. Instala, prueba y mejora solo en local/dev, nunca secretos ni producción, registra todo install en `TAREAS.md` y deja `rm -rf` al parent, porque es la condición del usuario para el bien de la app.
-19. Seeds con solo-hash en migraciones y credenciales solo en `TAREAS.md`+`README.md` de desarrollo, borradas antes de exponer, porque una clave en código queda expuesta.
+1. Create everything inside `proyectos/` because outside it nothing deploys or gets documented.
+2. Apply `docs/convenciones.md` as is because it is the repo contract; any other user request is obeyed and recorded in `TAREAS.md` → `## Decisiones`.
+3. Fix the type (`web`, `app`, `web-app`) with `docs/cuando-usar-cada-stack.md` because each type has a different structure; with missing type or name, ask one question and wait.
+4. Use mandatory prefix + kebab-case with no accents or spaces (`web-`, `app-`, `web-app-`) because the prefix fixes the type; if the folder exists, stop and report.
+5. Create `TAREAS.md` first from `assets/tareas-template.md` because it is the project memory and gets written before deciding.
+6. Generate the structure only with `scripts/scaffold.sh` because hand-made scaffolds skip files (see `references/flujo-de-creacion.md`).
+7. Put a 2 to 4 line header in English on every code file because the future reader lacks the context; verify with `scripts/validar-cabeceras.sh`.
+8. Keep the stack fixed unless decided otherwise (see `docs/stack.md`) because another stack breaks the skeletons.
+9. Never run installs, deploys or commits nor create secrets because those are user steps; leave `bun install` and `wrangler dev` in `README.md`.
+10. Write documentation and comments in English and identifiers, files and folders in English because `docs/convenciones.md` says so.
+11. Never copy versions, prices or limits because they expire; cite `docs/cloudflare-free-tier.md` and `docs/stack.md`.
+12. Always use `web`, `app`, `web-app`, `scaffold`, `TAREAS.md` and `tenant_id` per `references/glosario.md` because synonyms break activation.
+13. After any change to the skill (`scripts/`, `assets/`, `references/` or this `SKILL.md`), run both suites in both copies (`scripts/tests/scaffold.test.sh` and `scripts/tests/validar-cabeceras.sh` in the local skill and in `skills-dist/`) and require exit 0 on all four before reporting, because an unverified skill ships broken scaffolds.
+14. In data apps require the full pyramid (unit `bun test` + bindings-vs-`c.env` grep + Playwright E2E against local `wrangler dev` with seeded + swept data and screenshots); static webs are exempt because they have no backend to break.
+15. Every route touching D1 is stepped on by at least one test with real D1 (path coverage, not percentage) because fakes pass and production fails.
+16. Name the visual direction before drawing and forbid defaults (cream backgrounds+serif+terracotta, everything-in-cards, uppercase eyebrows) because defaults read as template.
+17. Verify every visual change in a real browser with screenshots and parent review before reporting, because rendering cannot be tested in text.
+18. Install, test and improve only on local/dev, never secrets or production, record every install in `TAREAS.md` and leave `rm -rf` to the parent, because that is the user's condition for the good of the app.
+19. Seeds with hash-only in migrations and credentials only in dev `TAREAS.md`+`README.md`, deleted before exposing, because a key in code stays exposed.
 
 ## Decision Gates
 
 | Situation | Action |
 | --- | --- |
-| Tipo incierto tras el checklist | Preguntar al usuario y esperar antes de crear nada |
-| Nombre sin prefijo o con mayúsculas/acentos | Pedir corrección con el prefijo correcto |
-| La carpeta ya existe | Detenerse y reportar; no sobrescribir nada |
-| `scaffold.sh` sale distinto de 0 | Detenerse y reportar el error sin crear nada más |
-| El usuario pide otro stack | Obedecer y anotarlo en `TAREAS.md` → `## Decisiones` |
-| El usuario pide deploy, secrets o una funcionalidad grande | No es tarea de esta skill; reportarlo como paso siguiente |
+| Uncertain type after the checklist | Ask the user and wait before creating anything |
+| Name without prefix or with uppercase/accents | Ask for a correction with the right prefix |
+| The folder already exists | Stop and report; do not overwrite anything |
+| `scaffold.sh` exits non-zero | Stop and report the error without creating anything else |
+| The user asks for another stack | Obey and record it in `TAREAS.md` → `## Decisiones` |
+| The user asks for deploy, secrets or a big feature | Not this skill's job; report it as a next step |
 
 ## Execution Steps
 
-1. Lee `references/glosario.md`, `references/ejemplos.md` y `references/flujo-de-creacion.md`.
-2. Fija tipo y nombre con el checklist de `docs/cuando-usar-cada-stack.md`; si falta algo, haz una sola pregunta y espera.
-3. En la raíz del proyecto o su `proyectos/` ejecuta `bash <ruta-a-la-skill>/scripts/scaffold.sh <tipo> <nombre>` (`<ruta-a-la-skill>` = directorio de la skill; crea bajo `$PWD/proyectos`, o bajo `$PWD` dentro de `proyectos/`) y detente si sale distinto de 0.
-4. Completa `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md` del proyecto creado.
-5. Ejecuta `bash <ruta-a-la-skill>/scripts/validar-cabeceras.sh <ruta-al-proyecto>` (`proyectos/<nombre>` desde la raíz, `<nombre>` desde `proyectos/`) y corrige hasta salir 0 (validar → corregir → re-verificar).
-6. Reporta según `## Output Contract`.
+1. Read `references/glosario.md`, `references/ejemplos.md` and `references/flujo-de-creacion.md`.
+2. Fix type and name with the checklist in `docs/cuando-usar-cada-stack.md`; if anything is missing, ask one question and wait.
+3. In the project root or its `proyectos/` run `bash <ruta-a-la-skill>/scripts/scaffold.sh <tipo> <nombre>` (`<ruta-a-la-skill>` = skill directory; creates under `$PWD/proyectos`, or under `$PWD` inside `proyectos/`) and stop on non-zero exit.
+4. Complete `TAREAS.md` (Objetivo, Tipo, Stack, tasks) and the created project's `README.md`.
+5. Run `bash <ruta-a-la-skill>/scripts/validar-cabeceras.sh <ruta-al-proyecto>` (`proyectos/<nombre>` from the root, `<nombre>` from inside `proyectos/`) and fix until exit 0 (validate → fix → re-verify).
+6. Report per `## Output Contract`.
 
 ## Output Contract
 
-Devuelve: árbol creado, tipo y nombre, preguntas y respuestas, salidas de ambos scripts con la del validador, lo NO ejecutado (installs, tests, deploy) con pasos siguientes (`bun install`, `wrangler dev`), y riesgos residuales. Un reporte sin los cuatro exit codes y sus líneas de resumen está incompleto y no debe entregarse.
+Return: created tree, type and name, questions asked and answers received, exit codes of both scripts with the validator output, what was NOT run (installs, tests, deploy) with next steps for the user (`bun install`, `wrangler dev`), and residual risks. A report without the four exit codes and their summary lines is incomplete and must not be delivered.
 
 ## References
 
-Rutas relativas al directorio de la skill: `references/flujo-de-creacion.md`, `references/ejemplos.md`, `references/pruebas.md`, `references/contratos-de-capas.md`, `references/glosario.md`, `scripts/scaffold.sh`, `scripts/validar-cabeceras.sh`. Documentos del proyecto: usa `references/docs/` si existe dentro de la skill; si no, `docs/` en la raíz del proyecto actual (`docs/convenciones.md`, `docs/cuando-usar-cada-stack.md`, `docs/stack.md`, `docs/cloudflare-free-tier.md`).
+Paths relative to the skill directory: `references/flujo-de-creacion.md`, `references/ejemplos.md`, `references/pruebas.md`, `references/contratos-de-capas.md`, `references/glosario.md`, `scripts/scaffold.sh`, `scripts/validar-cabeceras.sh`. Project documents: use `references/docs/` if present inside the skill; otherwise `docs/` at the current project root (`docs/convenciones.md`, `docs/cuando-usar-cada-stack.md`, `docs/stack.md`, `docs/cloudflare-free-tier.md`).

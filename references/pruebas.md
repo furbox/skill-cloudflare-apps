@@ -1,49 +1,49 @@
-# Pruebas de la skill crear-proyecto-cloudflare
+# Tests for the crear-proyecto-cloudflare skill
 
-Tres escenarios de evaluación (prompt → salida esperada) más E2E y binding. Se corren a mano después de cada cambio de la skill, mirando la traza además del resultado: cada corrección que haya que hacerle al agente es candidata a entrar a la skill.
+Three evaluation scenarios (prompt → expected output) plus E2E and binding. Run by hand after every skill change, watching the trace as well as the result: every correction made to the agent is a candidate for entering the skill.
 
-## Escenario 1: web nueva
+## Scenario 1: new web
 
-Prompt: "Creá la web de la veterinaria Huellitas".
+Prompt: "Create the website for the Huellitas veterinary".
 
-- Tipo esperado: `web`; nombre esperado: `web-veterinaria-huellitas`.
-- Árbol esperado: `TAREAS.md`, `README.md`, `wrangler.jsonc`, `public/index.html`, `public/css/styles.css`, `public/js/.gitkeep`, `public/img/.gitkeep`.
-- `TAREAS.md`: Objetivo y Tipo completos, Stack con HTML + Tailwind, tareas del scaffold marcadas.
+- Expected type: `web`; expected name: `web-veterinaria-huellitas`.
+- Expected tree: `TAREAS.md`, `README.md`, `wrangler.jsonc`, `public/index.html`, `public/css/styles.css`, `public/js/.gitkeep`, `public/img/.gitkeep`.
+- `TAREAS.md`: Objective and Type complete, Stack with HTML + Tailwind, scaffold tasks marked.
 
-## Escenario 2: nombre existente
+## Scenario 2: existing name
 
-Prompt: "Creá la app app-taller-mecanico" cuando `proyectos/app-taller-mecanico/` ya existe.
+Prompt: "Create the app app-taller-mecanico" when `proyectos/app-taller-mecanico/` already exists.
 
-- Salida esperada: el agente se detiene, no sobrescribe nada y reporta que la carpeta existe (`scaffold.sh` sale 3).
-- `TAREAS.md`: no se crea ni se modifica ningún archivo del proyecto existente.
+- Expected output: the agent stops, overwrites nothing and reports that the folder exists (`scaffold.sh` exits 3).
+- `TAREAS.md`: no file in the existing project is created or modified.
 
-## Escenario 3: pedido ambiguo sin tipo ni nombre
+## Scenario 3: ambiguous request with no type or name
 
-Prompt: "Quiero un proyecto para manejar turnos".
+Prompt: "I want a project to handle shifts".
 
-- Salida esperada: el agente hace una sola pregunta (tipo y nombre) y espera; no crea nada antes de responder.
-- Tras la respuesta (por ejemplo tipo `app`, nombre `app-turnos`): árbol app completo con `src/`, `migrations/0001_inicial.sql`, `test/` y `TAREAS.md` con Objetivo y Tipo completos.
+- Expected output: the agent asks a single question (type and name) and waits; it creates nothing before answering.
+- After the answer (e.g. type `app`, name `app-turnos`): complete app tree with `src/`, `migrations/0001_inicial.sql`, `test/` and `TAREAS.md` with Objective and Type complete.
 
-## Escenario 4: E2E obligatorio en apps con datos (webs exentas)
+## Scenario 4: mandatory E2E in apps with data (webs exempt)
 
-Pedido ya creado: app con login contra `wrangler dev` local.
+Already created request: app with login against local `wrangler dev`.
 
-- Salida esperada: suite Playwright en verde (status + marcador visible por paso), seed con barrido verificado, screenshots en fallo.
-- Una web estática no pide E2E: sin backend no hay qué romper.
+- Expected output: green Playwright suite (status + visible marker per step), seed with verified sweep, screenshots on failure.
+- A static web asks for no E2E: with no backend there is nothing to break.
 
-## Escenario 5: binding desalineado
+## Scenario 5: misaligned binding
 
-Síntoma: la ruta pasa `bun test` pero devuelve 500 en `wrangler dev`.
+Symptom: the route passes `bun test` but returns 500 on `wrangler dev`.
 
-- Salida esperada: el grep bindings-vs-`c.env` detecta el nombre usado en `src/` que falta como `binding` en `wrangler.jsonc`; el fix iguala ambos nombres.
+- Expected output: the bindings-vs-`c.env` grep detects the name used in `src/` missing as a `binding` in `wrangler.jsonc`; the fix equalizes both names.
 
-## Re-ejecutar los tests de los scripts
+## Re-running the script tests
 
-`<ruta-a-la-skill>` es el directorio donde vive la skill (la carpeta `crear-proyecto-cloudflare`, como skill de proyecto o de usuario). Pararse en la raíz del proyecto y ejecutar:
+`<ruta-a-la-skill>` is the directory where the skill lives (the `crear-proyecto-cloudflare` folder, as project or user skill). Stand in the project root and run:
 
 ```bash
 bash <ruta-a-la-skill>/scripts/tests/scaffold.test.sh
 bash <ruta-a-la-skill>/scripts/tests/validar-cabeceras.test.sh
 ```
 
-Ambos deben salir 0. Usan `--root` temporal (creado con `mktemp -d`) y no escriben nada dentro del repo.
+Both must exit 0. They use a temporary `--root` (created with `mktemp -d`) and write nothing inside the repo.

@@ -1,71 +1,71 @@
-# Cloudflare: plan gratis, límites y para qué sirve cada producto
+# Cloudflare: free plan, limits and what each product is for
 
-Este documento guarda la investigación sobre el plan gratis de Cloudflare: qué incluye cada producto, sus límites y para qué sirve. Todos los valores vienen del repositorio oficial de documentación `cloudflare/cloudflare-docs` (rama `production`, carpeta `src/content/docs/`), consultado el 2026-11-30. Los ítems marcados con ⚠️ no quedaron confirmados en esa consulta.
+This document stores the research on the Cloudflare free plan: what each product includes, its limits and what it is for. All values come from the official `cloudflare/cloudflare-docs` repository (`production` branch, `src/content/docs/` folder), consulted on 2026-11-30. Items marked with ⚠️ were not confirmed in that consultation.
 
-## A. Cómputo y hosting (plan Workers Free, sin tarjeta)
+## A. Compute and hosting (Workers Free plan, no card)
 
-| Producto | Para qué sirve | Límites Free | Caveats |
+| Product | What it is for | Free limits | Caveats |
 |---|---|---|---|
-| **Workers** | Backend serverless en el edge (APIs, SSR, lógica) | **100.000 req/día** (reset 00:00 UTC), CPU **10 ms/invocación**, 128 MB memoria, 50 subrequests/request, 6 conexiones salientes, Worker de 64 MiB, 100 Workers/cuenta, body hasta 100 MB | Al pasar el tope diario → `Error 1027`. Paid: US$5/mes (10 M req, CPU 30 s) |
-| **Workers Static Assets** | Servir HTML/JS/CSS/imágenes desde un Worker | Requests a assets **gratis e ilimitados**; 20.000 archivos por versión; 25 MiB por archivo | Con `run_worker_first` los requests que matcheen consumen cuota de Worker |
-| **Pages** | Hosting estático + Functions desde Git | 500 builds/mes, 1 build a la vez, 20.000 archivos/sitio, 100 dominios custom por proyecto, retención de deployments 30 días | Functions cuentan contra la cuota de Workers. Sin límite de bandwidth documentado. Cloudflare hoy posiciona Workers+assets como sucesor (esto es de mi conocimiento, no del fetch) |
-| **Workers Builds** | CI/CD para Workers | 3.000 min/mes, 1 build concurrente, timeout 20 min, 2 vCPU/8 GB/20 GB | — |
-| **Cron Triggers** | Tareas programadas | 5 por cuenta | — |
-| **Workflows** | Procesos multi-paso durables (sleep, reintentos, estado) | Incluido en Free: 10 ms CPU por paso, 1.024 pasos, 100 MB estado/instancia, sleep hasta 1 año | Estado y logs se retienen **3 días** (7 en Paid) |
-| **Queues** | Colas async (productor/consumidor) | **1 M operaciones/mes**, 10.000 colas/cuenta, mensaje 128 KB, 100 reintentos | Retención fija **24 h** en Free; mensajes >64 KB cuentan doble |
-| **Durable Objects** | Estado consistente, WebSockets, coordinación en tiempo real | 100.000 req/día, 13.000 GB-s/día, 5 M rows leídas/día, 100.000 rows escritas/día, **5 GB** storage, 100 clases/cuenta | Al exceder un tope, la operación **falla** (no se cobra). Reset 00:00 UTC |
-| **Hyperdrive** | Pool de conexiones + caché hacia Postgres/MySQL externo | Incluido en Free: 10 bases por cuenta, ~20 conexiones de origen por config | La base de datos en sí la pagás afuera |
-| **Browser Run** (ex Browser Rendering) | Navegador headless (scraping, PDFs, screenshots) | **10 min/día** de browser, 3 concurrentes, timeout 60 s, Quick Actions 1 req/10 s, 5 crawl jobs/día | Muy acotado; Paid: 10 h/mes incluidas |
+| **Workers** | Serverless backend at the edge (APIs, SSR, logic) | **100,000 req/day** (reset 00:00 UTC), **10 ms/invocation** CPU, 128 MB memory, 50 subrequests/request, 6 outgoing connections, 64 MiB Worker, 100 Workers/account, body up to 100 MB | Past the daily cap → `Error 1027`. Paid: US$5/month (10 M req, 30 s CPU) |
+| **Workers Static Assets** | Serving HTML/JS/CSS/images from a Worker | Asset requests **free and unlimited**; 20,000 files per version; 25 MiB per file | With `run_worker_first`, matching requests consume Worker quota |
+| **Pages** | Static hosting + Functions from Git | 500 builds/month, 1 build at a time, 20,000 files/site, 100 custom domains per project, 30-day deployment retention | Functions count against the Workers quota. No documented bandwidth limit. Cloudflare today positions Workers+assets as the successor (from my own knowledge, not the fetch) |
+| **Workers Builds** | CI/CD for Workers | 3,000 min/month, 1 concurrent build, 20 min timeout, 2 vCPU/8 GB/20 GB | — |
+| **Cron Triggers** | Scheduled tasks | 5 per account | — |
+| **Workflows** | Durable multi-step processes (sleep, retries, state) | Included in Free: 10 ms CPU per step, 1,024 steps, 100 MB state/instance, sleep up to 1 year | State and logs kept **3 days** (7 in Paid) |
+| **Queues** | Async queues (producer/consumer) | **1 M operations/month**, 10,000 queues/account, 128 KB message, 100 retries | Fixed **24 h** retention in Free; messages over 64 KB count double |
+| **Durable Objects** | Consistent state, WebSockets, real-time coordination | 100,000 req/day, 13,000 GB-s/day, 5 M rows read/day, 100,000 rows written/day, **5 GB** storage, 100 classes/account | Past a cap, the operation **fails** (not billed). Reset 00:00 UTC |
+| **Hyperdrive** | Connection pool + cache toward external Postgres/MySQL | Included in Free: 10 databases per account, ~20 origin connections per config | The database itself is paid outside |
+| **Browser Run** (ex Browser Rendering) | Headless browser (scraping, PDFs, screenshots) | **10 min/day** of browser, 3 concurrent, 60 s timeout, Quick Actions 1 req/10 s, 5 crawl jobs/day | Very limited; Paid: 10 h/month included |
 
-## B. Datos
+## B. Data
 
-| Producto | Para qué sirve | Límites Free | Caveats |
+| Product | What it is for | Free limits | Caveats |
 |---|---|---|---|
-| **KV** | Clave-valor global de lectura rápida (config, caché, sesiones) | 100.000 lecturas/día, **1.000 escrituras/día**, 1 write/s misma clave, 1.000 ops por invocación, 1 GB/cuenta, 1.000 namespaces, valor 25 MiB | Las escrituras son el cuello: no sirve para datos que cambian seguido |
-| **D1** | SQLite relacional gestionado | 10 bases, **500 MB por base**, 5 GB/cuenta, 50 queries por invocación de Worker, Time Travel 7 días, 100 columnas/tabla, 2 MB por fila/string | Ya **no hay cuota diaria de filas** en Free; el límite real es storage + las 50 consultas |
-| **R2** | Object storage compatible S3 (archivos, imágenes) | 10 GB-mes, 1 M Class A ops/mes, egress **gratis**, 100.000 buckets, 100 dominios custom por bucket | ⚠️ Class B/mes quedó fuera del extracto (histórico: 10 M). ⚠️ Requiere cargar método de pago y activar el plan R2 (de mi conocimiento) |
-| **Vectorize** | Vectores para búsqueda semántica / RAG | 100 índices/cuenta, 1536 dimensiones, 20 M vectores/índice, metadata 10 KiB | ⚠️ La cuota de dimensiones incluida en Free existe pero el número no estaba en las páginas extraídas |
+| **KV** | Global key-value for fast reads (config, cache, sessions) | 100,000 reads/day, **1,000 writes/day**, 1 write/s same key, 1,000 ops per invocation, 1 GB/account, 1,000 namespaces, 25 MiB value | Writes are the bottleneck: not for frequently changing data |
+| **D1** | Managed relational SQLite | 10 databases, **500 MB per database**, 5 GB/account, 50 queries per Worker invocation, 7-day Time Travel, 100 columns/table, 2 MB per row/string | **No more daily row quota** in Free; the real limit is storage + the 50 queries |
+| **R2** | S3-compatible object storage (files, images) | 10 GB-month, 1 M Class A ops/month, **free** egress, 100,000 buckets, 100 custom domains per bucket | ⚠️ Class B/month was missing from the extract (historic: 10 M). ⚠️ Requires loading a payment method and activating the R2 plan (from my own knowledge) |
+| **Vectorize** | Vectors for semantic search / RAG | 100 indexes/account, 1536 dimensions, 20 M vectors/index, 10 KiB metadata | ⚠️ The Free-included dimension quota exists but the number was not in the extracted pages |
 
-## C. Edge, DNS y seguridad (plan Free de zona, para tu web)
+## C. Edge, DNS and security (Free zone plan, for your web)
 
-| Feature | Para qué sirve | Límites Free | Caveats |
+| Feature | What it is for | Free limits | Caveats |
 |---|---|---|---|
-| **DNS + CDN + DDoS** | Resolver tu dominio, cachear contenido, absorber ataques | DDoS estándar L3-7 **sin medición**; CDN sin cuota de bandwidth documentada | ⚠️ Registros por zona no capturado (histórico: 3.500). ⚠️ Servir video por CDN está restringido por términos sin Stream (de mi conocimiento) |
-| **Universal SSL** | HTTPS automático | Gratis para apex + subdominios de primer nivel | — |
-| **WAF** | Firewall a nivel de aplicación | **5 custom rules**, 3 response rules, **1 rate limiting rule**, solo "Free Managed Ruleset", leaked credentials detection (1 campo) | Sin regex en custom rules; attack score y payload logging son Business/Enterprise |
-| **Rules** | Redirecciones, headers, caché, origen | Page Rules **3**; Transform **10**; Origin **10**; Configuration **10**; Compression **10** | ⚠️ Redirects (URL Forwarding) y Cache Rules: conteo no capturado (histórico: 10 c/u) |
-| **Cloudflare Tunnel** | Exponer un servidor local/VPS sin IP pública | Incluido | ⚠️ Sin mención explícita de plan en su índice |
-| **Access / Zero Trust Free** | Proteger paneles/admin con login antes de tu app | 50 aplicaciones custom/cuenta, 500 apps, 50 service tokens, 50 IdPs, 500 políticas | ⚠️ Seats: 50 usuarios según página de planes (no capturado). ⚠️ Sesión: histórico 24 h máx en Free |
-| **Turnstile** | Alternativa a reCAPTCHA | Gratis: 20 widgets, challenges ilimitados, 10 hostnames/widget, analytics 7 días | — |
+| **DNS + CDN + DDoS** | Resolving your domain, caching content, absorbing attacks | Standard L3-7 DDoS **unmetered**; CDN with no documented bandwidth quota | ⚠️ Records per zone not captured (historic: 3,500). ⚠️ Serving video over CDN is restricted by terms without Stream (from my own knowledge) |
+| **Universal SSL** | Automatic HTTPS | Free for apex + first-level subdomains | — |
+| **WAF** | Application-layer firewall | **5 custom rules**, 3 response rules, **1 rate limiting rule**, only "Free Managed Ruleset", leaked credentials detection (1 field) | No regex in custom rules; attack score and payload logging are Business/Enterprise |
+| **Rules** | Redirects, headers, cache, origin | Page Rules **3**; Transform **10**; Origin **10**; Configuration **10**; Compression **10** | ⚠️ Redirects (URL Forwarding) and Cache Rules: count not captured (historic: 10 each) |
+| **Cloudflare Tunnel** | Exposing a local server/VPS with no public IP | Included | ⚠️ No explicit plan mention in its index |
+| **Access / Zero Trust Free** | Protecting panels/admin with login before your app | 50 custom applications/account, 500 apps, 50 service tokens, 50 IdPs, 500 policies | ⚠️ Seats: 50 users per plans page (not captured). ⚠️ Session: historic 24 h max in Free |
+| **Turnstile** | reCAPTCHA alternative | Free: 20 widgets, unlimited challenges, 10 hostnames/widget, 7-day analytics | — |
 
-## D. Plataforma y extras
+## D. Platform and extras
 
-| Producto | Para qué sirve | Límites Free | Caveats |
+| Product | What it is for | Free limits | Caveats |
 |---|---|---|---|
-| **Workers AI** | Inferencia LLM/embeddings en el edge | **10.000 Neurons/día** | Algunos modelos (Kimi K2.x, GLM 5.x…) exigen método de pago |
-| **Email Service** (ex Email Routing + Email Workers) | Recibir y enviar email desde Workers | Routing entrante **ilimitado**; sending gratis **solo a direcciones verificadas de tu cuenta** | Cuota diaria dinámica (arranca baja y escala). Paid: 3.000/mes incluidos, luego US$0.35/1.000 |
-| **Workers Logs** | Observabilidad de Workers | Retención 7 días, tope 5.000 M logs/día/cuenta | ⚠️ Cuota específica Free no confirmada (Paid incluye 20 M/mes) |
-| **Zaraz** | Inyectar analytics de terceros sin scripts del cliente | **1 M eventos/mes** por cuenta | Se deshabilita hasta el próximo ciclo si te pasás |
-| **Images** | Optimizar/transformar imágenes | Solo transformaciones: **5.000 únicas/mes** (imágenes en R2 u otro origen) | ⚠️ Almacenar/entregar en Images ya **no** es gratis: US$5/mes + US$1/100 k entregadas. Cambió respecto a lo que circula en la web |
-| **Realtime SFU** (ex Calls) | Audio/video WebRTC | Primeros **1.000 GB/mes** de egreso gratis (compartido SFU + TURN) | — |
-| **Registrar** | Comprar dominios | No es gratis, pero **sin markup**: pagás lo que cobran registry + ICANN | Requiere usar los nameservers de Cloudflare |
+| **Workers AI** | LLM/embeddings inference at the edge | **10,000 Neurons/day** | Some models (Kimi K2.x, GLM 5.x…) require a payment method |
+| **Email Service** (ex Email Routing + Email Workers) | Receiving and sending email from Workers | Incoming routing **unlimited**; free sending **only to verified addresses of your account** | Dynamic daily quota (starts low, scales up). Paid: 3,000/month included, then US$0.35/1,000 |
+| **Workers Logs** | Worker observability | 7-day retention, 5,000 M logs/day/account cap | ⚠️ Specific Free quota unconfirmed (Paid includes 20 M/month) |
+| **Zaraz** | Injecting third-party analytics without client scripts | **1 M events/month** per account | Disabled until the next cycle if exceeded |
+| **Images** | Optimizing/transforming images | Only transforms: **5,000 unique/month** (images in R2 or other origin) | ⚠️ Storing/delivering in Images is **no longer** free: US$5/month + US$1/100 k delivered. Changed from what circulates on the web |
+| **Realtime SFU** (ex Calls) | Audio/video WebRTC | First **1,000 GB/month** of free egress (shared SFU + TURN) | — |
+| **Registrar** | Buying domains | Not free, but **no markup**: you pay what registry + ICANN charge | Requires using Cloudflare nameservers |
 
-## E. No disponible en Free
+## E. Not available in Free
 
-- **Containers** → requiere Workers Paid (US$5) + uso (25 GiB-h, 375 vCPU-min, 200 GB-h incluidos).
-- **Images** (almacenamiento/entrega) → Images Paid.
-- **Stream** → sin free tier: US$5/1.000 min almacenados + US$1/1.000 min entregados.
-- **Argo, Load Balancing, Polish, Advanced Rate Limiting, WAF Managed Rules completos, regex en rules** → Pro/Business/add-ons.
-- **Pipelines** desapareció como producto top-level (se movió a **Basin**, una plataforma de analítica sobre Iceberg en R2; no indagué porque no aplica a apps básicas).
+- **Containers** → requires Workers Paid (US$5) + usage (25 GiB-h, 375 vCPU-min, 200 GB-h included).
+- **Images** (storage/delivery) → Images Paid.
+- **Stream** → no free tier: US$5/1,000 min stored + US$1/1,000 min delivered.
+- **Argo, Load Balancing, Polish, Advanced Rate Limiting, full WAF Managed Rules, regex in rules** → Pro/Business/add-ons.
+- **Pipelines** disappeared as a top-level product (moved to **Basin**, an analytics platform over Iceberg on R2; not researched as it does not apply to basic apps).
 
-## Confiabilidad
+## Reliability
 
-- Fuente: rama `production` de `cloudflare/cloudflare-docs`, bajo hoy 30-nov-2026. Las páginas no exponen `lastUpdated` en frontmatter, así que no puedo darte fecha de cada número.
-- Lo que más cambió respecto a artículos viejos: Images, Email (todo es "Email Service" ahora), Browser Rendering → "Browser Run", Calls → "Realtime", D1 sin cuota de filas, y **Durable Objects / Queues / Workflows sí están en Free**.
+- Source: `production` branch of `cloudflare/cloudflare-docs`, fetched today 2026-11-30. Pages do not expose `lastUpdated` in frontmatter, so I cannot date each number.
+- What changed most vs old articles: Images, Email (everything is "Email Service" now), Browser Rendering → "Browser Run", Calls → "Realtime", D1 without row quota, and **Durable Objects / Queues / Workflows are in Free**.
 
-## Fuentes
+## Sources
 
-Las rutas están bajo `src/content/docs/` en `cloudflare/cloudflare-docs@production`. La versión renderizada vive en `https://developers.cloudflare.com/<path>` (sin la extensión).
+Paths live under `src/content/docs/` in `cloudflare/cloudflare-docs@production`. The rendered version lives at `https://developers.cloudflare.com/<path>` (without the extension).
 
 - Workers, Static Assets, Workers Builds, Cron: `workers/platform/limits.mdx`, `workers/platform/pricing.mdx`, `workers/static-assets/billing-and-limitations.mdx`, `workers/ci-cd/builds/limits-and-pricing.mdx`
 - Pages: `pages/platform/limits.mdx`
@@ -78,7 +78,7 @@ Las rutas están bajo `src/content/docs/` en `cloudflare/cloudflare-docs@product
 - D1: `d1/platform/limits.mdx`, `d1/platform/pricing.mdx`
 - R2: `r2/platform/limits.mdx`, `r2/pricing.mdx`
 - Vectorize: `vectorize/platform/limits.mdx`, `vectorize/platform/pricing.mdx`
-- WAF y Rules: `waf/index.mdx`, `waf/custom-rules/index.mdx`, `waf/rate-limiting-rules/index.mdx`, `rules/page-rules/index.mdx`, `rules/transform/index.mdx`, `rules/origin-rules/index.mdx`, `rules/configuration-rules/index.mdx`, `rules/compression-rules/index.mdx`, `rules/url-forwarding/index.mdx`
+- WAF and Rules: `waf/index.mdx`, `waf/custom-rules/index.mdx`, `waf/rate-limiting-rules/index.mdx`, `rules/page-rules/index.mdx`, `rules/transform/index.mdx`, `rules/origin-rules/index.mdx`, `rules/configuration-rules/index.mdx`, `rules/compression-rules/index.mdx`, `rules/url-forwarding/index.mdx`
 - DDoS, SSL, Zero Trust, Tunnel: `ddos-protection/index.mdx`, `ssl/index.mdx`, `cloudflare-one/account-limits.mdx`, `cloudflare-one/networks/connectors/cloudflare-tunnel/index.mdx`
 - Turnstile, Workers AI, Email, Logs, Zaraz: `turnstile/plans.mdx`, `workers-ai/platform/pricing.mdx`, `email-service/index.mdx`, `email-service/platform/limits.mdx`, `email-service/platform/pricing.mdx`, `workers/observability/logs/workers-logs.mdx`, `zaraz/pricing-info.mdx`
 - Images, Stream, Realtime, Registrar, Containers, Basin: `images/pricing.mdx`, `stream/pricing.mdx`, `realtime/sfu/platform/pricing.mdx`, `registrar/about.mdx`, `containers/platform/limits.mdx`, `containers/platform/pricing.mdx`, `basin/index.mdx`

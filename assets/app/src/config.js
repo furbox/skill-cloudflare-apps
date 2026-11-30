@@ -1,18 +1,18 @@
-// Configuración de la app: constantes y lectura del entorno del Worker.
-// Lo usan index.js y los controladores para obtener valores como el nombre.
-// Depende de los bindings definidos en wrangler.jsonc (DB) y las vars de entorno.
+// App configuration: constants and Worker environment reading.
+// Used by index.js and controllers to get values like the name.
+// Depends on the bindings defined in wrangler.jsonc (DB) and env vars.
 
 /**
- * Bindings disponibles en el entorno del Worker.
+ * Bindings available in the Worker environment.
  * @typedef {object} Bindings
- * @property {D1Database} DB - Base de datos D1 de la app.
- * @property {string} [tenant] - Identificador del tenant actual.
+ * @property {D1Database} DB - App D1 database.
+ * @property {string} [tenant] - Current tenant identifier.
  */
 
 /**
- * Devuelve la configuración de la app a partir del entorno.
- * @param {Bindings} env - Entorno del Worker (bindings y variables).
- * @returns {{ appName: string }} Constantes de la app.
+ * Returns the app configuration from the environment.
+ * @param {Bindings} env - Worker environment (bindings and variables).
+ * @returns {{ appName: string }} App constants.
  */
 export function getConfig(env) {
   return {

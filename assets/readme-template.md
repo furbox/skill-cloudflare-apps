@@ -1,32 +1,32 @@
 # <nombre-del-proyecto>
 
-[Una o dos frases que explican qué es este proyecto y para quién es.]
+[One or two sentences explaining what this project is and who it is for.]
 
-## Tipo
+## Type
 
 [web / app / web-app.]
 
 ## Stack
 
-[Tecnologías usadas, por ejemplo: HTML + Tailwind, Astro, Hono + D1 + HTMX + Alpine, Resend. Las notas largas sobre dependencias van aquí, no en `package.json`, que no admite comentarios.]
+[Technologies used, e.g.: HTML + Tailwind, Astro, Hono + D1 + HTMX + Alpine, Resend. Long notes about dependencies go here, not in `package.json`, which does not accept comments.]
 
-## Cómo correrlo en local
+## How to run locally
 
-1. Instalar dependencias: `bun install`.
-2. Levantar el entorno de desarrollo: `wrangler dev`.
-3. [Puertos, URLs o pasos extra si los hay.]
+1. Install dependencies: `bun install`.
+2. Start the development environment: `wrangler dev`.
+3. [Ports, URLs or extra steps if any.]
 
-## Cómo deployar
+## How to deploy
 
-1. [Paso de build si aplica, por ejemplo compilar Tailwind o Astro.]
-2. Publicar: `wrangler deploy`.
-3. [Pasos extra: migraciones D1, variables, dominios.]
+1. [Build step if any, e.g. compiling Tailwind or Astro.]
+2. Publish: `wrangler deploy`.
+3. [Extra steps: D1 migrations, variables, domains.]
 
-## Estructura de carpetas
+## Folder structure
 
-- [`TAREAS.md`](./TAREAS.md): lista de tareas del proyecto; se crea primero y se actualiza en cada cambio.
-- [Una línea por carpeta: qué contiene y para qué sirve.]
+- [`TAREAS.md`](./TAREAS.md): project task list; created first and updated on every change.
+- [One line per folder: what it holds and what it is for.]
 
-## Tareas
+## Tasks
 
-Ver [`TAREAS.md`](./TAREAS.md) para el estado actual del proyecto.
+See [`TAREAS.md`](./TAREAS.md) for the current project status.

@@ -1,17 +1,17 @@
-// Pruebas mínimas de la app: verifican que las rutas base responden bien.
-// Las ejecuta el usuario con bun test después de bun install.
-// Depende de la app exportada por src/index.js.
+// Minimal app tests: verify the base routes respond well.
+// Run by the user with bun test after bun install.
+// Depends on the app exported by src/index.js.
 import { describe, test, expect } from "bun:test";
 import app from "../src/index.js";
 
-describe("rutas base", () => {
-  test("GET /salud devuelve 200 y { ok: true }", async () => {
+describe("base routes", () => {
+  test("GET /salud returns 200 and { ok: true }", async () => {
     const res = await app.request("/salud");
     expect(res.status).toBe(200);
     expect(await res.json()).toEqual({ ok: true });
   });
 
-  test("GET / devuelve 200 con el HTML del proyecto", async () => {
+  test("GET / returns 200 with the project HTML", async () => {
     const res = await app.request("/");
     expect(res.status).toBe(200);
   });

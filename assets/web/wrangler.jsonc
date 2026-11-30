@@ -1,9 +1,9 @@
 {
-  // Configuración del Worker que sirve la web como assets estáticos.
-  // Reemplazar <nombre> por el nombre del proyecto y ajustar la fecha.
-  // El HTML/CSS/JS publicado va a public/.
+  // Configures the Worker serving the web as static assets.
+  // Replace <nombre> with the project name and adjust the date.
+  // Published HTML/CSS/JS goes to public/.
   "name": "<nombre>",
-  // Fecha de compatibilidad del runtime: el scaffold pone la fecha actual (formato AAAA-MM-DD).
+  // Runtime compatibility date: the scaffold sets the current date (YYYY-MM-DD format).
   "compatibility_date": "<fecha-compatibilidad>",
   "assets": { "directory": "./public" }
 }

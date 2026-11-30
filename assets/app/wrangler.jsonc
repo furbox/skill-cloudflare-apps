@@ -1,19 +1,19 @@
 {
-  // Configuración del Worker de la app (Hono + D1).
-  // Reemplazar <nombre> y <nombre-db>; el database_id queda pendiente.
+  // Configures the app Worker (Hono + D1).
+  // Replace <nombre> and <nombre-db>; database_id stays pending.
   "name": "<nombre>",
   "main": "src/index.js",
-  // Fecha de compatibilidad del runtime: el scaffold pone la fecha actual (formato AAAA-MM-DD).
+  // Runtime compatibility date: the scaffold sets the current date (YYYY-MM-DD format).
   "compatibility_date": "<fecha-compatibilidad>",
-  // Assets estáticos (Tailwind compilado, HTMX, Alpine, imágenes).
+  // Static assets (compiled Tailwind, HTMX, Alpine, images).
   "assets": { "directory": "./public" },
-  // Bases D1 enlazadas al Worker.
+  // D1 databases bound to the Worker.
   "d1_databases": [
     {
-      // Binding de la base de datos D1 que usa toda la app.
+      // Binding of the D1 database used by the whole app.
       "binding": "DB",
       "database_name": "<nombre-db>",
-      // pendiente: ejecutar wrangler d1 create <nombre-db> y pegar aquí el ID real.
+      // pending: run wrangler d1 create <nombre-db> and paste the real ID here.
       "database_id": "<database-id-pendiente>"
     }
   ]

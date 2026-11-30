@@ -1,33 +1,29 @@
-# Contratos de capas (para el agente)
+# Layer contracts (for the agent)
 
-Espejo de `docs/convenciones.md` sección 4: qué puede tocar cada capa y qué está prohibido. Si una capa necesita algo de otra, pasa por la interfaz indicada, no por atajo.
+Mirror of `docs/convenciones.md` section 4: what each layer may touch and what is forbidden. If a layer needs something from another, go through the stated interface, not a shortcut.
 
-- `src/routes.js` solo mapea URLs a controladores; sin lógica, sin SQL, sin HTML.
-- `src/controllers/` orquesta: lee el request, llama modelos/servicios y elige la vista; sin SQL directo, sin HTML inline reutilizable, sin lógica compartida.
-- `src/models/` solo D1, siempre filtrado por `tenant_id`; sin `c.req`, sin HTML, sin lógica reutilizable.
-- `src/services/` lógica compartida (hash, email, PDFs, cálculos); sin request/response, sin SQL, sin HTML.
-- `src/views/` solo presentación con datos ya listos; sin queries, sin `env`, sin lógica.
-- `src/middleware/` solo transversal (tenant, auth, admin); sin HTML ni SQL de negocio.
-- DRY vía `services/`; layout común en `views/layouts/`; CSS compartido en `styles.css` con vitrina en `public/galeria.html`.
+- `src/routes.js` only maps URLs to controllers; no logic, no SQL, no HTML.
+- `src/controllers/` orchestrates: reads the request, calls models/services and picks the view; no direct SQL, no reusable inline HTML, no shared logic.
+- `src/models/` only D1, always filtered by `tenant_id`; no `c.req`, no HTML, no reusable logic.
+- `src/services/` shared logic (hash, email, PDFs, calculations); no request/response, no SQL, no HTML.
+- `src/views/` presentation only with ready data; no queries, no `env`, no logic.
+- `src/middleware/` only cross-cutting (tenant, auth, admin); no HTML or business SQL.
+- DRY via `services/`; shared layout in `views/layouts/`; shared CSS in `styles.css` showcased in `public/galeria.html`.
 
-Ejemplo bueno (controlador delgado, 6 líneas):
-
-```js
-export async function verPanel(c) {
-  const db = c.env.DB, t = c.get("tenantId");
-  const users = await Users.listByTenant(db, t);
-  const roles = await Roles.listByTenant(db, t);
-  return c.html(Panel({ users, roles }));
-}
-```
-
-Ejemplo malo (SQL sin filtrar y HTML inline, 6 líneas):
+Good example (thin controller, 6 lines):
 
 ```js
-export async function verPanel(c) {
-  const db = c.env.DB;
-  const users = await db.prepare("SELECT * FROM usuarios").all();
-  const rows = users.results.map((u) => `<li>${u.email}</li>`).join("");
-  return c.html("<h2>Usuarios</h2><ul>" + rows + "</ul>");
-}
+// The controller asks the model for data and the service for sending.
+const user = await usuariosModel.porEmail(db, tenantId, email);
+await emailService.enviarBienvenida(user.email);
+return c.html(VistaOk({ user }));
 ```
+
+Bad example (unfiltered SQL and inline HTML, 6 lines):
+
+```js
+// DON'T: SQL lives in the model, not in the controller.
+const user = await db.prepare("SELECT * FROM usuarios WHERE email = ?").bind(email).first();
+```
+
+Flow rule: request → middleware → route → controller → model/service → view → HTML response; layers only talk to their neighbors under these contracts.

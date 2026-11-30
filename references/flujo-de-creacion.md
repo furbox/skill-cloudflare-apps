@@ -1,67 +1,67 @@
-# Flujo de creación de proyectos
+# Project creation flow
 
-Receta detallada para crear un proyecto con el skill `crear-proyecto-cloudflare`.
-Se lee junto a los documentos del proyecto antes de crear nada: usa `references/docs/` si existe dentro de la skill; si no, `docs/` en la raíz del proyecto actual (`docs/convenciones.md`, `docs/cuando-usar-cada-stack.md`, `docs/stack.md`, `docs/cloudflare-free-tier.md`).
+Detailed recipe for creating a project with the `crear-proyecto-cloudflare` skill.
+Read alongside the project documents before creating anything: use `references/docs/` if present inside the skill; otherwise `docs/` at the current project root (`docs/convenciones.md`, `docs/cuando-usar-cada-stack.md`, `docs/stack.md`, `docs/cloudflare-free-tier.md`).
 
-El scaffold de los tipos estándar lo genera el script de la skill; el agente
-solo completa `TAREAS.md` y `README.md` y no crea nada más a mano para esos
-tipos. Regla única: pararse en la raíz del proyecto o dentro de su carpeta `proyectos/`
-e invocar `bash <ruta-a-la-skill>/scripts/scaffold.sh <tipo> <nombre>`,
-donde `<ruta-a-la-skill>` es el directorio de la skill; crea bajo `$PWD/proyectos`,
-o bajo `$PWD` si ya estás dentro de `proyectos/`. Si estás dentro de otra carpeta
-de proyecto, pasa `--root` con la ruta a `proyectos/` explícitamente. La variante Astro (b) sigue manual porque requiere `bun create`.
+The script generates the scaffold for the standard types; the agent
+only completes `TAREAS.md` and `README.md` and creates nothing else by hand for those
+types. Single rule: stand in the project root or inside its `proyectos/` folder
+and run `bash <ruta-a-la-skill>/scripts/scaffold.sh <tipo> <nombre>`,
+where `<ruta-a-la-skill>` is the skill directory; it creates under `$PWD/proyectos`,
+or under `$PWD` if you are already inside `proyectos/`. If you are inside another
+project folder, pass `--root` with the explicit path to `proyectos/`. The Astro variant (b) stays manual because it requires `bun create`.
 
-## (a) Web con HTML + Tailwind (por script)
+## (a) Web with HTML + Tailwind (via script)
 
-1. Pararse en la raíz del proyecto o dentro de su carpeta `proyectos/` y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web web-<nombre>` (crea bajo `$PWD/proyectos`, o bajo `$PWD` si ya estás en `proyectos/`; agregar `--root <dir>` solo en pruebas o desde otra carpeta).
-2. El script crea `proyectos/web-<nombre>/` con `TAREAS.md`, `README.md`, `wrangler.jsonc`, `public/index.html`, `public/css/styles.css`, `public/js/.gitkeep` y `public/img/.gitkeep`, con los marcadores `<nombre>` ya reemplazados.
-3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
-4. Completar `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md`.
-5. Verificar con `scripts/validar-cabeceras.sh` (ver checklist).
+1. Stand in the project root or inside its `proyectos/` folder and run `bash <ruta-a-la-skill>/scripts/scaffold.sh web web-<nombre>` (creates under `$PWD/proyectos`, or under `$PWD` if already in `proyectos/`; add `--root <dir>` only in tests or from another folder).
+2. The script creates `proyectos/web-<nombre>/` with `TAREAS.md`, `README.md`, `wrangler.jsonc`, `public/index.html`, `public/css/styles.css`, `public/js/.gitkeep` and `public/img/.gitkeep`, with the `<nombre>` markers already replaced.
+3. If it exits non-zero, stop and report without creating anything else.
+4. Complete `TAREAS.md` (Objective, Type, Stack, tasks) and `README.md`.
+5. Verify with `scripts/validar-cabeceras.sh` (see checklist).
 
-## (b) Web con Astro (sin scaffold automático, a mano)
+## (b) Web with Astro (no automatic scaffold, by hand)
 
-1. Crear `proyectos/web-<nombre>/` y su `TAREAS.md` primero.
-2. No copiar esqueletos: indicar al usuario que ejecute dentro de la carpeta del proyecto `bun create astro@latest`, eligiendo JavaScript y sin TypeScript.
-3. Agregar a mano `wrangler.jsonc` (con `assets` apuntando a la salida `dist/`) y el `README.md`.
-4. Actualizar `TAREAS.md` y verificar.
+1. Create `proyectos/web-<nombre>/` and its `TAREAS.md` first.
+2. Do not copy skeletons: tell the user to run `bun create astro@latest` inside the project folder, choosing JavaScript and no TypeScript.
+3. Add by hand `wrangler.jsonc` (with `assets` pointing at the `dist/` output) and the `README.md`.
+4. Update `TAREAS.md` and verify.
 
-## (c) App con Hono + D1 tipo MVC (por script)
+## (c) App with Hono + D1, MVC style (via script)
 
-1. Pararse en la raíz del proyecto o dentro de su carpeta `proyectos/` y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh app app-<nombre>` (crea bajo `$PWD/proyectos`, o bajo `$PWD` si ya estás en `proyectos/`; agregar `--root <dir>` solo en pruebas o desde otra carpeta).
-2. El script crea `proyectos/app-<nombre>/` con `TAREAS.md`, `README.md`, `wrangler.jsonc`, `package.json`, `src/` (`index.js`, `config.js`, `routes.js`), `migrations/0001_inicial.sql`, `test/index.test.js`, `public/` y las carpetas vacías `src/controllers/`, `src/models/`, `src/views/layouts/`, `src/middleware/`, `src/services/` (con `.gitkeep`), con los marcadores `<nombre>` ya reemplazados.
-3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
-4. Completar `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md`.
-5. Verificar: grep bindings-vs-`c.env`, `scripts/validar-cabeceras.sh`, E2E Playwright contra `wrangler dev` local con seed+barrido y screenshots (obligatorio en apps con datos; webs estáticas exentas) y `bun test` (ver checklist).
+1. Stand in the project root or inside its `proyectos/` folder and run `bash <ruta-a-la-skill>/scripts/scaffold.sh app app-<nombre>` (creates under `$PWD/proyectos`, or under `$PWD` if already in `proyectos/`; add `--root <dir>` only in tests or from another folder).
+2. The script creates `proyectos/app-<nombre>/` with `TAREAS.md`, `README.md`, `wrangler.jsonc`, `package.json`, `src/` (`index.js`, `config.js`, `routes.js`), `migrations/0001_inicial.sql`, `test/index.test.js`, `public/` and the empty folders `src/controllers/`, `src/models/`, `src/views/layouts/`, `src/middleware/`, `src/services/` (with `.gitkeep`), with the `<nombre>` markers already replaced.
+3. If it exits non-zero, stop and report without creating anything else.
+4. Complete `TAREAS.md` (Objective, Type, Stack, tasks) and `README.md`.
+5. Verify: bindings-vs-`c.env` grep, `scripts/validar-cabeceras.sh`, Playwright E2E against local `wrangler dev` with verified seeded + swept data and screenshots on failure (mandatory in apps with data; static webs exempt) and `bun test` (see checklist).
 
-## (d) Proyecto combinado web-app (por script)
+## (d) Combined web-app project (via script)
 
-1. Pararse en la raíz del proyecto o dentro de su carpeta `proyectos/` y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web-app web-app-<nombre>` (crea bajo `$PWD/proyectos`, o bajo `$PWD` si ya estás en `proyectos/`; agregar `--root <dir>` solo en pruebas o desde otra carpeta).
-2. El script crea `proyectos/web-app-<nombre>/` con `TAREAS.md` y `README.md` en la raíz, el layout web bajo `web/` (flujo (a)) y el layout app bajo `app/` (flujo (c)).
-3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
-4. Completar el `TAREAS.md` raíz y el `README.md` raíz.
-5. Verificar con `scripts/validar-cabeceras.sh` (ver checklist).
+1. Stand in the project root or inside its `proyectos/` folder and run `bash <ruta-a-la-skill>/scripts/scaffold.sh web-app web-app-<nombre>` (creates under `$PWD/proyectos`, or under `$PWD` if already in `proyectos/`; add `--root <dir>` only in tests or from another folder).
+2. The script creates `proyectos/web-app-<nombre>/` with `TAREAS.md` and `README.md` at the root, the web layout under `web/` (flow (a)) and the app layout under `app/` (flow (c)).
+3. If it exits non-zero, stop and report without creating anything else.
+4. Complete the root `TAREAS.md` and the root `README.md`.
+5. Verify with `scripts/validar-cabeceras.sh` (see checklist).
 
-## Checklist de verificación
+## Verification checklist
 
-- El proyecto vive dentro de `proyectos/` y el nombre lleva el prefijo correcto en kebab-case.
-- Si estás dentro de otra carpeta de proyecto (ni la raíz ni `proyectos/`), pasa `--root` con la ruta a `proyectos/` explícitamente.
-- `TAREAS.md` existe y se creó primero, con Objetivo, Tipo, Stack y tareas completos.
-- `scripts/validar-cabeceras.sh proyectos/<nombre>` sale 0 (validar → corregir → re-verificar).
-- Nombres usados de `c.env.*` en `src/` existen como `binding` en `wrangler.jsonc` (grep de consistencia en verde).
-- E2E Playwright en verde contra `wrangler dev` local con seed+barrido verificados y screenshots en fallo (apps con datos; webs estáticas exentas).
-- `tsconfig.json` del scaffold activo (JSX automático para `bun test`); HTMX/Alpine vendoreados en `public/js/vendor/`; galería de componentes en `public/galeria.html`.
-- Seeds con solo-hash; sin claves ni secretos en código, migraciones ni tests.
-- `README.md` existe y cubre el mínimo de `docs/convenciones.md` (o `references/docs/convenciones.md`) sección 8.
-- Todos los marcadores fueron reemplazados o marcados como pendientes (`<database-id-pendiente>` queda intacto hasta crear la base D1).
-- No se ejecutó ningún install, deploy ni commit; no se creó ningún secret.
+- The project lives inside `proyectos/` and the name carries the right prefix in kebab-case.
+- If you are inside another project folder (neither the root nor `proyectos/`), pass `--root` with the explicit path to `proyectos/`.
+- `TAREAS.md` exists and was created first, with Objective, Type, Stack and tasks complete.
+- `scripts/validar-cabeceras.sh proyectos/<nombre>` exits 0 (validate → fix → re-verify).
+- `c.env.*` names used in `src/` exist as `binding` in `wrangler.jsonc` (consistency grep is green).
+- Playwright E2E green against local `wrangler dev` with verified seeded + swept data and screenshots on failure (apps with data; static webs exempt).
+- Scaffold `tsconfig.json` active (automatic JSX for `bun test`); vendored HTMX/Alpine in `public/js/vendor/`; component gallery at `public/galeria.html`.
+- Seeds with hash-only; no keys or secrets in code, migrations or tests.
+- `README.md` exists and covers the minimum of `docs/convenciones.md` (or `references/docs/convenciones.md`) section 8.
+- Every marker was replaced or marked as pending (`<database-id-pendiente>` stays intact until the D1 database is created).
+- No install, deploy or commit ran; no secret was created.
 
-## Marcadores que reemplaza el script
+## Markers replaced by the script
 
-| Marcador | Dónde aparece | Valor final |
+| Marker | Where it appears | Final value |
 | --- | --- | --- |
-| `<nombre>` | `wrangler.jsonc` (`name`), `package.json` (`name`), `src/routes.js` (texto de bienvenida), `TAREAS.md`, `README.md`, `public/index.html` | Nombre del proyecto con su prefijo (`web-…`, `app-…`, `web-app-…`) |
-| `<nombre-del-proyecto>` | `TAREAS.md`, `README.md` (títulos desde las plantillas) | Nombre del proyecto con su prefijo |
-| `<database-id-pendiente>` | `wrangler.jsonc` de app (`database_id`) | Intacto: ID real tras ejecutar `wrangler d1 create <nombre-db>` (lo hace el usuario) |
-| Fecha de compatibilidad | `wrangler.jsonc` (`compatibility_date`) | El script la reemplaza por la fecha actual en formato AAAA-MM-DD |
-| `<nombre-db>` | `wrangler.jsonc` de app (`database_name`), script `db:migrate` en `package.json` | Intacto: nombre de la base D1 del proyecto |
+| `<nombre>` | `wrangler.jsonc` (`name`), `package.json` (`name`), `src/routes.js` (welcome text), `TAREAS.md`, `README.md`, `public/index.html` | Project name with its prefix (`web-…`, `app-…`, `web-app-…`) |
+| `<nombre-del-proyecto>` | `TAREAS.md`, `README.md` (titles from the templates) | Project name with its prefix |
+| `<database-id-pendiente>` | app `wrangler.jsonc` (`database_id`) | Intact: real ID after running `wrangler d1 create <nombre-db>` (done by the user) |
+| Compatibility date | `wrangler.jsonc` (`compatibility_date`) | The script replaces it with the current date in YYYY-MM-DD format |
+| `<nombre-db>` | app `wrangler.jsonc` (`database_name`), `db:migrate` script in `package.json` | Intact: name of the project D1 database |

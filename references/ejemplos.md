@@ -1,40 +1,40 @@
-# Ejemplos de la skill crear-proyecto-cloudflare
+# Examples for the crear-proyecto-cloudflare skill
 
-Casos buenos y malos para fijar tipo, nombre y reporte. Si un caso real no encaja aquí, va a `pruebas.md` como escenario nuevo.
+Good and bad cases for pinning type, name and report. If a real case does not fit here, it goes to `pruebas.md` as a new scenario.
 
-`<ruta-a-la-skill>` es el directorio donde vive la skill (la carpeta `crear-proyecto-cloudflare`, como skill de proyecto o de usuario).
+`<ruta-a-la-skill>` is the directory where the skill lives (the `crear-proyecto-cloudflare` folder, as project or user skill).
 
-## Nombres válidos e inválidos
+## Valid and invalid names
 
-| Nombre | Válido | Por qué |
+| Name | Valid | Why |
 | --- | --- | --- |
-| `web-clinica-dental` | Sí | Prefijo `web-` + kebab-case, sin acentos ni espacios. |
-| `app-taller-mecanico` | Sí | Prefijo `app-` + nombre del proyecto en kebab-case. |
-| `web-app-sistema-contable` | Sí | Prefijo `web-app-`: web y app son el mismo proyecto. |
-| `clinica-dental` | No | Le falta el prefijo `web-`, `app-` o `web-app-`. |
-| `web-Clinica Dental` | No | Tiene mayúsculas y espacios; usar `web-clinica-dental`. |
-| `web-clínica-dental` | No | Tiene acento; los nombres van sin acentos. |
-| `app_sistema_contable` | No | Usa guiones bajos; usar guiones medios (kebab-case). |
-| `web-tienda` con tipo `app` | No | El prefijo no coincide con el tipo; `scaffold.sh` sale 2. |
+| `web-clinica-dental` | Yes | `web-` prefix + kebab-case, no accents or spaces. |
+| `app-taller-mecanico` | Yes | `app-` prefix + project name in kebab-case. |
+| `web-app-sistema-contable` | Yes | `web-app-` prefix: web and app are the same project. |
+| `clinica-dental` | No | Missing the `web-`, `app-` or `web-app-` prefix. |
+| `web-Clinica Dental` | No | Has capitals and spaces; use `web-clinica-dental`. |
+| `web-clínica-dental` | No | Has an accent; names go without accents. |
+| `app_sistema_contable` | No | Uses underscores; use hyphens (kebab-case). |
+| `web-tienda` with type `app` | No | The prefix does not match the type; `scaffold.sh` exits 2. |
 
-## Tipos con resultado del checklist
+## Types with checklist outcome
 
-- "Quiero una web para la clínica, solo informativa" → tipo `web`; árbol con `public/index.html`, `public/css/styles.css`, `wrangler.jsonc`.
-- "Necesito una app con turnos y usuarios" → tipo `app`; árbol con `src/`, `migrations/`, `test/`, `public/` y D1 con `tenant_id`.
-- "La web y el sistema del gimnasio son el mismo proyecto" → tipo `web-app`; `TAREAS.md` y `README.md` en la raíz, layout web bajo `web/` y layout app bajo `app/`.
-- "Hacelo con Astro" → sigue siendo tipo `web`, pero con la variante manual de `flujo-de-creacion.md` (sin scaffold automático).
+- "I want a website for the clinic, just informational" → type `web`; tree with `public/index.html`, `public/css/styles.css`, `wrangler.jsonc`.
+- "I need an app with shifts and users" → type `app`; tree with `src/`, `migrations/`, `test/`, `public/` and D1 with `tenant_id`.
+- "The gym website and system are the same project" → type `web-app`; `TAREAS.md` and `README.md` at the root, web layout under `web/` and app layout under `app/`.
+- "Do it with Astro" → still type `web`, but with the manual variant from `flujo-de-creacion.md` (no automatic scaffold).
 
-## Ejemplo combinado
+## Combined example
 
-Pedido: "Creá la web de la panadería Los Trigales".
+Request: "Create the website for the Los Trigales bakery".
 
-1. Tipo `web`, nombre `web-panaderia-los-trigales` (sin acentos).
-2. Pararse en la raíz del proyecto (o dentro de su `proyectos/`) y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web web-panaderia-los-trigales` → sale 0 e imprime el árbol.
-3. Se completan `TAREAS.md` (Objetivo, Tipo, Stack) y `README.md`.
-4. `bash <ruta-a-la-skill>/scripts/validar-cabeceras.sh proyectos/web-panaderia-los-trigales` (o `web-panaderia-los-trigales` si ya estás dentro de `proyectos/`) → `Cabeceras OK (N archivos)`.
-5. Reporte: árbol creado, códigos de salida 0 y 0, pasos siguientes (`bun install`, `wrangler dev`).
+1. Type `web`, name `web-panaderia-los-trigales` (no accents).
+2. Stand in the project root (or inside its `proyectos/`) and run `bash <ruta-a-la-skill>/scripts/scaffold.sh web web-panaderia-los-trigales` → exits 0 and prints the tree.
+3. Complete `TAREAS.md` (Objective, Type, Stack) and `README.md`.
+4. `bash <ruta-a-la-skill>/scripts/validar-cabeceras.sh proyectos/web-panaderia-los-trigales` (or `web-panaderia-los-trigales` if already inside `proyectos/`) → `Cabeceras OK (N archivos)`.
+5. Report: created tree, both exit codes 0, next steps (`bun install`, `wrangler dev`).
 
-## Contrajemplos: NO activan la skill
+## Counterexamples: do NOT activate the skill
 
-- "Deployá la app del taller a producción" → es un deploy, no una creación; la skill no se activa.
-- "Agregale login con email a app-taller-mecanico" → es una funcionalidad sobre un proyecto existente; la skill no se activa.
+- "Deploy the taller app to production" → it is a deploy, not a creation; the skill does not activate.
+- "Add email login to app-taller-mecanico" → it is a feature on an existing project; the skill does not activate.

@@ -1,29 +1,29 @@
-# Tareas — <nombre-del-proyecto>
+# Tasks — <nombre-del-proyecto>
 
 Skill: crear-proyecto-cloudflare v<VERSION>
 
-## Objetivo
+## Objective
 
-[Describir en una o dos frases qué se quiere lograr con este proyecto.]
+[Describe in one or two sentences what this project wants to achieve.]
 
-## Tipo
+## Type
 
 [web / app / web-app.]
 
 ## Stack
 
-[Tecnologías usadas, por ejemplo: HTML + Tailwind, Astro, Hono + D1 + HTMX + Alpine, Resend.]
+[Technologies used, e.g.: HTML + Tailwind, Astro, Hono + D1 + HTMX + Alpine, Resend.]
 
-## Tareas
+## Tasks
 
-- [ ] [Primera tarea pendiente del scaffold]
-- [ ] [Segunda tarea pendiente]
-- [x] [Ejemplo de tarea ya terminada]
+- [ ] [First pending scaffold task]
+- [ ] [Second pending task]
+- [x] [Example of a finished task]
 
-## Decisiones
+## Decisions
 
-- [AAAA-MM-DD: decisión tomada y por qué se tomó.]
+- [YYYY-MM-DD: decision made and why.]
 
-## Historial de cambios
+## History
 
-- [AAAA-MM-DD: se creó el proyecto con su TAREAS.md inicial.]
+- [YYYY-MM-DD: the project was created with its initial TAREAS.md.]

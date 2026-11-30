@@ -1,78 +1,78 @@
-# ¿Cuándo uso una web, una app o las dos?
+# When to use a web, an app, or both?
 
-_Última revisión: 2026-11-30._
+_Last review: 2026-11-30._
 
-Las reglas de este documento se aplican a los proyectos que viven en `proyectos/` según [`./convenciones.md`](./convenciones.md).
+The rules in this document apply to projects living in `proyectos/` per [`./convenciones.md`](./convenciones.md).
 
-## 1. La regla en una frase
+## 1. The rule in one sentence
 
-**Web** = contenido que no cambia por usuario y no guarda datos; **app** = hay login, base de datos o lógica de negocio; **web-app** = un sitio público y un panel/app que son el mismo proyecto.
+**Web** = content that does not change per user and stores no data; **app** = there is login, a database or business logic; **web-app** = a public site and a panel/app that are the same project.
 
-## 2. Checklist de decisión
+## 2. Decision checklist
 
-Respondé sí o no. Con un solo sí en las preguntas 1 a 6, necesitás una app (o una web-app si además hay sitio público).
+Answer yes or no. With a single yes in questions 1 to 6, you need an app (or a web-app if there is also a public site).
 
-1. ¿Alguien inicia sesión (clientes, empleados, administradores)?
-2. ¿Se guardan datos que cambian (pedidos, turnos, clientes, stock, movimientos)?
-3. ¿Hay un panel de administración con altas, bajas o modificaciones?
-4. ¿Hay lógica de negocio (cálculos, estados, aprobaciones, saldos, vencimientos)?
-5. ¿Hay tiempo real (notificaciones, chat, tableros que se actualizan solos)?
-6. ¿Hay subida de archivos que después se consultan (facturas, fotos, comprobantes)?
-7. ¿El cliente edita el contenido del sitio (textos, precios, fotos) en vez de pedirte el cambio a vos?
+1. Does anyone log in (clients, employees, admins)?
+2. Is changing data stored (orders, shifts, clients, stock, movements)?
+3. Is there an admin panel with creates, updates or deletes?
+4. Is there business logic (calculations, states, approvals, balances, due dates)?
+5. Is there real time (notifications, chat, self-updating boards)?
+6. Are there file uploads consulted later (invoices, photos, receipts)?
+7. Does the client edit the site content (texts, prices, photos) instead of asking you for the change?
 
-Cómo leer el resultado:
+How to read the result:
 
-- Si todo es no → **web**.
-- Si algún sí en 1 a 6 → **app**. Si además hay un sitio público (landing, catálogo, institucional) → **web-app**.
-- Si solo la 7 es sí → sigue siendo **web**, pero con una app chica de edición al lado (o una app si la edición es frecuente). Ver sección 5.
+- If everything is no → **web**.
+- If any yes in 1 to 6 → **app**. If there is also a public site (landing, catalog, institutional) → **web-app**.
+- If only 7 is yes → still **web**, but with a small editing app next to it (or an app if editing is frequent). See section 5.
 
-**Caso "formulario de contacto":** sigue siendo **web**. Un Worker mínimo recibe el formulario y envía el email, sin base de datos. Si el destino es una casilla tuya o del cliente, alcanza con Email Service (en Free solo entrega a direcciones verificadas de la cuenta); si el email va a usuarios arbitrarios se usa Resend desde el Worker.
+**"Contact form" case:** still **web**. A minimal Worker receives the form and sends the email, no database. If the destination is your or the client's mailbox, Email Service is enough (on Free it only delivers to verified account addresses); if the email goes to arbitrary users, use Resend from the Worker.
 
-## 3. Tabla comparativa
+## 3. Comparison table
 
 | | Web | App | Web-app |
 |---|---|---|---|
-| **Qué incluye** | Páginas y assets estáticos, más un Worker mínimo solo si hay formulario de contacto | Un Worker con backend y front (Hono en JavaScript con JSX, HTML renderizado en servidor, HTMX + Alpine), formularios, login con sesiones, panel/admin | Las dos cosas como un mismo proyecto: sitio público + panel/app |
-| **Productos de Cloudflare que usa** | Workers Static Assets; Workers solo para el formulario; Email Service o Resend para el contacto | Workers, D1 para datos relacionales, KV solo para lectura intensiva de datos que casi no cambian, R2 para archivos, Durable Objects para tiempo real, Resend para emails a usuarios | Los de web más los de app, separados por parte (`web/` y `app/`) |
-| **Qué cuota Free consume** | Assets estáticos gratis e ilimitados; el Worker del formulario consume de los 100.000 req/día compartidos por cuenta | Cada request dinámico consume de los 100.000 req/día compartidos por cuenta; además cuentan los topes de cada producto usado (D1: 10 bases por cuenta; KV: 1.000 escrituras/día; Durable Objects: 100.000 req/día y 5 GB de storage; R2: 10 GB-mes) | La suma de ambas partes contra los mismos topes compartidos por cuenta |
-| **Mantenimiento estimado** | Bajo: se actualiza cuando cambia el contenido o el diseño | Medio-alto: usuarios, datos y lógica que cuidar, más seguimiento del consumo diario en el dashboard | El más alto: dos superficies que mantener como un solo proyecto |
+| **What it includes** | Static pages and assets, plus a minimal Worker only if there is a contact form | One Worker with backend and front (Hono in JavaScript with JSX, server-rendered HTML, HTMX + Alpine), forms, login with sessions, panel/admin | Both things as one project: public site + panel/app |
+| **Cloudflare products it uses** | Workers Static Assets; Workers only for the form; Email Service or Resend for contact | Workers, D1 for relational data, KV only for intensive reads of rarely changing data, R2 for files, Durable Objects for real time, Resend for user emails | The web ones plus the app ones, separated by part (`web/` and `app/`) |
+| **What Free quota it consumes** | Static assets free and unlimited; the form Worker consumes from the 100,000 req/day shared per account | Every dynamic request consumes from the 100,000 req/day shared per account; the caps of each used product also count (D1: 10 databases per account; KV: 1,000 writes/day; Durable Objects: 100,000 req/day and 5 GB of storage; R2: 10 GB-month) | The sum of both parts against the same shared caps per account |
+| **Estimated maintenance** | Low: updated when content or design changes | Medium-high: users, data and logic to care for, plus daily consumption tracking on the dashboard | Highest: two surfaces to maintain as one project |
 
-## 4. Ejemplos
+## 4. Examples
 
 ### Web
 
-- Landing de un servicio (plomero, abogado, curso).
-- Sitio corporativo institucional de 5 a 10 páginas.
-- Portfolio de fotógrafo o estudio.
-- Blog personal o de empresa.
-- Catálogo sin carrito (lista de productos con precios y botón de WhatsApp o formulario).
+- Service landing (plumber, lawyer, course).
+- Institutional corporate site of 5 to 10 pages.
+- Photographer or studio portfolio.
+- Personal or company blog.
+- Catalog without cart (product list with prices and WhatsApp button or form).
 
 ### App
 
-- Sistema contable interno (movimientos, saldos, reportes).
-- Panel de pedidos para un comercio (estados, repartos, historial).
-- Sistema de reservas con usuarios (turnos, cancelaciones, recordatorios).
-- CRM chico (contactos, seguimiento, tareas, historial).
+- Internal accounting system (movements, balances, reports).
+- Order panel for a shop (states, deliveries, history).
+- Booking system with users (shifts, cancellations, reminders).
+- Small CRM (contacts, follow-up, tasks, history).
 
 ### Web-app
 
-- Sistema contable con sitio público (landing institucional + panel contable).
-- Tienda con catálogo público y panel (vitrina + admin de productos, pedidos y stock).
-- Escuela con web pública y plataforma (información e inscripciones + aulas, pagos y usuarios).
-- Clínica con sitio y turnos (institucional + reservas con login y panel médico).
-- Inmobiliaria con portal y gestión (propiedades visibles + CRM y agenda de visitas).
+- Accounting system with public site (institutional landing + accounting panel).
+- Shop with public catalog and panel (showcase + product, order and stock admin).
+- School with public web and platform (information and enrollment + classrooms, payments and users).
+- Clinic with site and shifts (institutional + bookings with login and medical panel).
+- Real estate with portal and management (visible properties + CRM and visit agenda).
 
-## 5. Casos límite
+## 5. Edge cases
 
-- **El cliente quiere editar textos.** Si son cambios puntuales, sigue siendo web y te pide el cambio a vos. Si edita seguido (precios, fotos, promociones), es web + app chica de edición (un CRUD simple sobre D1), o directamente app.
-- **Pago en línea.** Si solo hay un botón de pago que lleva a una pasarela externa y no se guarda nada, puede seguir siendo web. Si hay carrito, estados de pago, historial o facturas, es app (o web-app si hay vidriera pública).
-- **Catálogo con carrito.** Sin carrito es web; con carrito, stock, pedidos y pagos es web-app (catálogo público + panel/app de pedidos).
-- **Sitio con blog y newsletter.** Mientras el contenido sea estático y el newsletter lo maneja un servicio externo, es web. Si hay suscriptores con login, preferencias o envíos segmentados desde tu sistema, suma una app.
-- **"Solo un formulario".** Formulario de contacto que envía un email = web con Worker mínimo, sin base de datos. Formulario que guarda registros, genera estados o dispara un flujo (reclamos, solicitudes, inscripciones) = app.
-- **Contenido que cambia por país o campaña.** Si son versiones fijas (una página por país, una landing por campaña), sigue siendo web. Si el contenido se elige por usuario, idioma detectado con preferencias guardadas o pruebas A/B con datos, es app.
+- **The client wants to edit texts.** If changes are one-off, it stays web and they ask you for the change. If they edit often (prices, photos, promotions), it is web + small editing app (a simple CRUD over D1), or directly an app.
+- **Online payment.** If there is only a pay button leading to an external gateway and nothing is stored, it can stay web. If there is cart, payment states, history or invoices, it is an app (or web-app if there is a public showcase).
+- **Catalog with cart.** Without cart it is web; with cart, stock, orders and payments it is web-app (public catalog + order panel/app).
+- **Site with blog and newsletter.** While content is static and an external service handles the newsletter, it is web. If there are subscribers with login, preferences or segmented sends from your system, add an app.
+- **"Just a form".** Contact form sending an email = web with minimal Worker, no database. Form storing records, generating states or triggering a flow (complaints, requests, enrollments) = app.
+- **Content changing per country or campaign.** If they are fixed versions (one page per country, one landing per campaign), it stays web. If content is picked per user, detected language with saved preferences or A/B tests with data, it is an app.
 
-## 6. Relación con el plan gratis
+## 6. Relationship with the free plan
 
-La web casi no te cuesta cuota: los assets estáticos son gratis e ilimitados y solo el formulario consume requests. La app sí consume presupuesto: cada request dinámico resta de los 100.000 req/día compartidos por toda la cuenta, así que un pico de un cliente puede afectar a los demás proyectos. Por eso una web entra en casi cualquier presupuesto y una app exige estimar tráfico y seguir el consumo diario en el dashboard.
+The web barely costs quota: static assets are free and unlimited and only the form consumes requests. The app does consume budget: every dynamic request subtracts from the 100,000 req/day shared across the whole account, so a spike from one client can affect the other projects. That is why a web fits almost any budget and an app demands estimating traffic and tracking daily consumption on the dashboard.
 
-Detalle de límites en [`./cloudflare-free-tier.md`](./cloudflare-free-tier.md) y reglas de carpetas y nombres en [`./convenciones.md`](./convenciones.md).
+Limit details in [`./cloudflare-free-tier.md`](./cloudflare-free-tier.md) and folder and name rules in [`./convenciones.md`](./convenciones.md).

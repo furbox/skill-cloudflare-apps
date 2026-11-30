@@ -1,74 +1,74 @@
 # skill-cloudflare-apps
 
-Versión actual: 1.1.0 — ver [CHANGELOG.md](./CHANGELOG.md).
+Current version: 1.2.0 — see [CHANGELOG.md](./CHANGELOG.md).
 
-Skill de pi que crea proyectos web y app sobre Cloudflare (Workers + Hono + HTMX) con una estructura fija: `TAREAS.md` primero, layout tipo MVC, documentación en español y cabeceras de código verificadas por script.
+Pi skill that creates web and app projects on Cloudflare (Workers + Hono + HTMX) with a fixed structure: `TAREAS.md` first, MVC-like layout, English documentation and script-verified code headers.
 
-Qué genera la skill:
+What the skill generates:
 
-- `web-<nombre>`: sitio estático (HTML + Tailwind) servido como assets (`public/`).
-- `app-<nombre>`: backend Hono + D1 con `tenant_id`, `src/`, `migrations/`, `test/` y `public/`.
-- `web-app-<nombre>`: combinado, con `web/` y `app/` y `TAREAS.md` + `README.md` en la raíz.
+- `web-<nombre>`: static site (HTML + Tailwind) served as assets (`public/`).
+- `app-<nombre>`: Hono + D1 backend with `tenant_id`, `src/`, `migrations/`, `test/` and `public/`.
+- `web-app-<nombre>`: combined, with `web/` and `app/` plus root `TAREAS.md` and `README.md`.
 
-Cada proyecto nace con `TAREAS.md` (objetivo, tipo, stack, tareas) y `README.md` (cómo correrlo y deployarlo).
+Every project starts with `TAREAS.md` (objective, type, stack, tasks) and `README.md` (how to run and deploy it).
 
-## Instalación
+## Installation
 
-Como skill de usuario en pi (recomendado):
+As a pi user skill (recommended):
 
 ```bash
 git clone https://github.com/furbox/skill-cloudflare-apps ~/.agents/skills/crear-proyecto-cloudflare
 ```
 
-El nombre de la carpeta destino es intencional: debe coincidir con el `name` de la skill (`crear-proyecto-cloudflare`).
+The destination folder name is intentional: it must match the skill's `name` (`crear-proyecto-cloudflare`).
 
-Como skill de proyecto (solo para un repositorio):
+As a project skill (single repository only):
 
 ```bash
 git clone https://github.com/furbox/skill-cloudflare-apps <proyecto>/.agents/skills/crear-proyecto-cloudflare
 ```
 
-O copiando esta carpeta a `<proyecto>/.agents/skills/crear-proyecto-cloudflare/`.
+Or by copying this folder to `<proyecto>/.agents/skills/crear-proyecto-cloudflare/`.
 
-## Requisitos
+## Requirements
 
-- pi (para descubrir y activar la skill) y `bash` (para los scripts).
-- El proyecto generado usa `bun` y `wrangler`, que instala el usuario dentro del proyecto (`bun install`, `wrangler dev`). La skill nunca ejecuta installs, deploys ni commits.
+- pi (to discover and activate the skill) and `bash` (for the scripts).
+- The generated project uses `bun` and `wrangler`, installed by the user inside the project (`bun install`, `wrangler dev`). The skill never runs installs, deploys or commits.
 
-## Uso
+## Usage
 
-Con la skill instalada, basta pedirlo en pi. Tres ejemplos:
+With the skill installed, just ask in pi. Three examples:
 
-- "Creá la web de la veterinaria Huellitas" → tipo `web`, nombre `web-veterinaria-huellitas`.
-- "Creá la app de turnos de la clínica" → tipo `app`, nombre `app-turnos-clinica`.
-- "La web y el sistema del gimnasio son el mismo proyecto" → tipo `web-app`, nombre `web-app-gimnasio`.
+- "Create the website for the Huellitas veterinary clinic" → type `web`, name `web-veterinaria-huellitas`.
+- "Create the clinic's appointment app" → type `app`, name `app-turnos-clinica`.
+- "The gym's website and system are the same project" → type `web-app`, name `web-app-gimnasio`.
 
-La skill fija tipo y nombre (una sola pregunta si falta algo), genera la estructura con `scripts/scaffold.sh`, completa `TAREAS.md` y `README.md`, y valida las cabeceras con `scripts/validar-cabeceras.sh` hasta salir 0.
+The skill pins down type and name (a single question if anything is missing), generates the structure with `scripts/scaffold.sh`, completes `TAREAS.md` and `README.md`, and validates headers with `scripts/validar-cabeceras.sh` until exit 0.
 
-## Estructura del repositorio
+## Repository structure
 
 ```text
-SKILL.md               # Contrato de la skill (activación, reglas, pasos, salida)
-assets/                # Plantillas (TAREAS, README) y esqueletos web/ y app/
-references/            # Flujo de creación, ejemplos, pruebas, glosario
-references/docs/       # Documentos del proyecto (convenciones, stacks, plan gratis)
-scripts/               # scaffold.sh y validar-cabeceras.sh + tests
+SKILL.md               # Skill contract (activation, rules, steps, output)
+assets/                # Templates (TAREAS, README) and web/ and app/ skeletons
+references/            # Creation flow, examples, tests, glossary
+references/docs/       # Project documents (conventions, stacks, free tier)
+scripts/               # scaffold.sh and validar-cabeceras.sh + tests
 ```
 
-La raíz del repositorio es la skill misma, lista para clonarse como skill de pi.
+The repository root is the skill itself, ready to be cloned as a pi skill.
 
-## Documentación incluida
+## Included documentation
 
-`references/docs/` trae copias de los documentos del proyecto privado `cloudflare-apps`, que es la fuente de verdad:
+`references/docs/` ships translated mirrors of the private `cloudflare-apps` project docs, which remain the source of truth:
 
-- `convenciones.md`: dónde viven los proyectos, nombres, estructuras, `TAREAS.md` y `README.md`.
-- `cuando-usar-cada-stack.md`: checklist para elegir entre `web`, `app` y `web-app`.
-- `cloudflare-free-tier.md`: límites del plan gratis de Cloudflare.
-- `stack.md`: versión neutral de `docs/stack.md` (perfil y decisiones sin citas personales).
+- `convenciones.md`: where projects live, names, structures, `TAREAS.md` and `README.md`.
+- `cuando-usar-cada-stack.md`: checklist for choosing between `web`, `app` and `web-app`.
+- `cloudflare-free-tier.md`: Cloudflare free plan limits.
+- `stack.md`: neutral version of `docs/stack.md` (profile and decisions without personal quotes).
 
-Si la skill trae `references/docs/`, usa esos archivos; si no, usa `docs/` en la raíz del proyecto actual.
+If the skill ships `references/docs/`, use those files; otherwise use `docs/` at the current project root.
 
-## Tests de los scripts
+## Script tests
 
 ```bash
 bash scripts/tests/scaffold.test.sh
@@ -76,8 +76,8 @@ bash scripts/tests/validar-cabeceras.test.sh
 bash scripts/validar-cabeceras.sh .
 ```
 
-Los tests usan raíces temporales (`mktemp -d`) y no escriben nada fuera de ellas. Ambos deben salir 0.
+Tests use temporary roots (`mktemp -d`) and write nothing outside them. All must exit 0.
 
-## Licencia
+## License
 
-Apache-2.0. Ver [LICENSE](./LICENSE).
+Apache-2.0. See [LICENSE](./LICENSE).
