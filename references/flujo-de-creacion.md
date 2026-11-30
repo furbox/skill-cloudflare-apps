@@ -32,7 +32,7 @@ de proyecto, pasa `--root` con la ruta a `proyectos/` explícitamente. La varian
 2. El script crea `proyectos/app-<nombre>/` con `TAREAS.md`, `README.md`, `wrangler.jsonc`, `package.json`, `src/` (`index.js`, `config.js`, `routes.js`), `migrations/0001_inicial.sql`, `test/index.test.js`, `public/` y las carpetas vacías `src/controllers/`, `src/models/`, `src/views/layouts/`, `src/middleware/`, `src/services/` (con `.gitkeep`), con los marcadores `<nombre>` ya reemplazados.
 3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
 4. Completar `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md`.
-5. Verificar con `scripts/validar-cabeceras.sh` (ver checklist).
+5. Verificar: grep bindings-vs-`c.env`, `scripts/validar-cabeceras.sh`, E2E Playwright contra `wrangler dev` local con seed+barrido y screenshots (obligatorio en apps con datos; webs estáticas exentas) y `bun test` (ver checklist).
 
 ## (d) Proyecto combinado web-app (por script)
 
@@ -48,6 +48,10 @@ de proyecto, pasa `--root` con la ruta a `proyectos/` explícitamente. La varian
 - Si estás dentro de otra carpeta de proyecto (ni la raíz ni `proyectos/`), pasa `--root` con la ruta a `proyectos/` explícitamente.
 - `TAREAS.md` existe y se creó primero, con Objetivo, Tipo, Stack y tareas completos.
 - `scripts/validar-cabeceras.sh proyectos/<nombre>` sale 0 (validar → corregir → re-verificar).
+- Nombres usados de `c.env.*` en `src/` existen como `binding` en `wrangler.jsonc` (grep de consistencia en verde).
+- E2E Playwright en verde contra `wrangler dev` local con seed+barrido verificados y screenshots en fallo (apps con datos; webs estáticas exentas).
+- `tsconfig.json` del scaffold activo (JSX automático para `bun test`); HTMX/Alpine vendoreados en `public/js/vendor/`; galería de componentes en `public/galeria.html`.
+- Seeds con solo-hash; sin claves ni secretos en código, migraciones ni tests.
 - `README.md` existe y cubre el mínimo de `docs/convenciones.md` (o `references/docs/convenciones.md`) sección 8.
 - Todos los marcadores fueron reemplazados o marcados como pendientes (`<database-id-pendiente>` queda intacto hasta crear la base D1).
 - No se ejecutó ningún install, deploy ni commit; no se creó ningún secret.

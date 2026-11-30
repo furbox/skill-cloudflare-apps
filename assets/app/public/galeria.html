@@ -1,0 +1,67 @@
+<!-- Galería de componentes del esqueleto app: botones, formulario, tabla, nav y código. -->
+<!-- La abre el navegador como página estática de referencia visual del proyecto. -->
+<!-- Depende solo de css/styles.css local; sin scripts ni red. -->
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Galería de componentes</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <a class="marca" href="#">mi-app</a>
+      <nav>
+        <a href="#">Panel</a>
+        <a href="#">Salir</a>
+      </nav>
+    </header>
+    <main>
+      <h1>Galería de componentes</h1>
+      <p class="ayuda">Referencia visual del esqueleto: copiar y adaptar, no enlazar.</p>
+      <h2>Botones</h2>
+      <p>
+        <button type="button">Guardar</button>
+        <a class="boton" href="#">Nuevo usuario</a>
+      </p>
+      <h2>Formulario</h2>
+      <form class="tarjeta" action="#" method="post">
+        <label>
+          Email
+          <input type="email" name="email" value="admin@ejemplo.com" />
+        </label>
+        <label>
+          Rol
+          <select name="rol">
+            <option>admin</option>
+            <option>user</option>
+          </select>
+        </label>
+        <button type="submit">Crear</button>
+        <p class="error">Ejemplo de mensaje de error de validación.</p>
+      </form>
+      <h2>Tabla</h2>
+      <table>
+        <tr>
+          <th>Email</th>
+          <th>Rol</th>
+          <th>Acciones</th>
+        </tr>
+        <tr>
+          <td>admin@ejemplo.com</td>
+          <td>admin</td>
+          <td><a href="#">Editar</a></td>
+        </tr>
+        <tr>
+          <td>user@ejemplo.com</td>
+          <td>user</td>
+          <td><a href="#">Editar</a></td>
+        </tr>
+      </table>
+      <h2>Código</h2>
+      <pre><code>bash scripts/scaffold.sh app mi-app</code></pre>
+      <p class="ayuda">Atajos de ejemplo: <kbd>/</kbd> enfocar · <kbd>esc</kbd> limpiar.</p>
+    </main>
+  </body>
+</html>

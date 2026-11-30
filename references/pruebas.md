@@ -1,6 +1,6 @@
 # Pruebas de la skill crear-proyecto-cloudflare
 
-Tres escenarios de evaluación (prompt → salida esperada). Se corren a mano después de cada cambio de la skill, mirando la traza además del resultado: cada corrección que haya que hacerle al agente es candidata a entrar a la skill.
+Tres escenarios de evaluación (prompt → salida esperada) más E2E y binding. Se corren a mano después de cada cambio de la skill, mirando la traza además del resultado: cada corrección que haya que hacerle al agente es candidata a entrar a la skill.
 
 ## Escenario 1: web nueva
 
@@ -23,6 +23,19 @@ Prompt: "Quiero un proyecto para manejar turnos".
 
 - Salida esperada: el agente hace una sola pregunta (tipo y nombre) y espera; no crea nada antes de responder.
 - Tras la respuesta (por ejemplo tipo `app`, nombre `app-turnos`): árbol app completo con `src/`, `migrations/0001_inicial.sql`, `test/` y `TAREAS.md` con Objetivo y Tipo completos.
+
+## Escenario 4: E2E obligatorio en apps con datos (webs exentas)
+
+Pedido ya creado: app con login contra `wrangler dev` local.
+
+- Salida esperada: suite Playwright en verde (status + marcador visible por paso), seed con barrido verificado, screenshots en fallo.
+- Una web estática no pide E2E: sin backend no hay qué romper.
+
+## Escenario 5: binding desalineado
+
+Síntoma: la ruta pasa `bun test` pero devuelve 500 en `wrangler dev`.
+
+- Salida esperada: el grep bindings-vs-`c.env` detecta el nombre usado en `src/` que falta como `binding` en `wrangler.jsonc`; el fix iguala ambos nombres.
 
 ## Re-ejecutar los tests de los scripts
 

@@ -3,10 +3,13 @@
 # Uso: bash scripts/scaffold.sh <tipo> <nombre> [--root <dir>]; no instala dependencias.
 # Sin --root crea bajo $PWD/proyectos; si el cwd ya es una carpeta proyectos, crea ahí sin anidar. Si falta, la crea.
 # Los marcadores <nombre> se reemplazan por el proyecto; <database-id-pendiente> queda intacto.
+# La versión de la skill (frontmatter de SKILL.md) se estampa en TAREAS.md; si no se lee, usa dev.
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 SKILL_DIR=$(cd "$SCRIPT_DIR/.." && pwd)
 today=$(date +%F)
+skversion=$(grep -m1 '^  version:' "$SKILL_DIR/SKILL.md" | sed -e 's/.*version: *//' -e 's/[" ]//g')
+[ -n "$skversion" ] || skversion="dev"
 
 error() { printf 'Error: %s\n' "$1" >&2; }
 
@@ -82,6 +85,7 @@ reemplazar_marcadores() {
       -e "s|<nombre>|$nombre|g" \
       -e 's|&lt;nombre&gt;|'"$nombre"'|g' \
       -e "s|<fecha-compatibilidad>|$today|g" \
+      -e "s|<VERSION>|$skversion|g" \
       -e 's|__NOMBRE_DB_RESERVADO__|<nombre-db>|g' \
       "$archivo" > "$tmp" || { rm -f "$tmp"; return 1; }
   cat "$tmp" > "$archivo"
@@ -109,11 +113,17 @@ instalar_web() {
   reemplazar_marcadores "$base/public/css/styles.css"
 }
 
+# Alpine 3.17.5 e htmx 2.0.11 vendoreados (MIT, versiones verificadas el 2026-11-30 contra registry.npmjs.org); el scaffold los copia sin tocarlos.
 instalar_app() {
   base="$1"
-  mkdir -p "$base/src/controllers" "$base/src/models" "$base/src/views/layouts" "$base/src/middleware" "$base/src/services" "$base/public/css" "$base/public/js" "$base/public/img" "$base/migrations" "$base/test"
+  mkdir -p "$base/src/controllers" "$base/src/models" "$base/src/views/layouts" "$base/src/middleware" "$base/src/services" "$base/public/css" "$base/public/js/vendor" "$base/public/img" "$base/migrations" "$base/test"
   cp "$SKILL_DIR/assets/app/wrangler.jsonc" "$base/wrangler.jsonc"
   cp "$SKILL_DIR/assets/app/package.json" "$base/package.json"
+  cp "$SKILL_DIR/assets/app/tsconfig.json" "$base/tsconfig.json"
+  cp "$SKILL_DIR/assets/app/public/css/styles.css" "$base/public/css/styles.css"
+  cp "$SKILL_DIR/assets/app/public/galeria.html" "$base/public/galeria.html"
+  cp "$SKILL_DIR/assets/app/public/js/vendor/htmx.min.js" "$base/public/js/vendor/htmx.min.js"
+  cp "$SKILL_DIR/assets/app/public/js/vendor/alpine.min.js" "$base/public/js/vendor/alpine.min.js"
   cp "$SKILL_DIR/assets/app/src/index.js" "$base/src/index.js"
   cp "$SKILL_DIR/assets/app/src/config.js" "$base/src/config.js"
   cp "$SKILL_DIR/assets/app/src/routes.js" "$base/src/routes.js"

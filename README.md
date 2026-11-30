@@ -1,5 +1,7 @@
 # skill-cloudflare-apps
 
+Versión actual: 1.1.0 — ver [CHANGELOG.md](./CHANGELOG.md).
+
 Skill de pi que crea proyectos web y app sobre Cloudflare (Workers + Hono + HTMX) con una estructura fija: `TAREAS.md` primero, layout tipo MVC, documentación en español y cabeceras de código verificadas por script.
 
 Qué genera la skill:

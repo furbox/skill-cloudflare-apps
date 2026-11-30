@@ -1,5 +1,7 @@
 # Tareas — <nombre-del-proyecto>
 
+Skill: crear-proyecto-cloudflare v<VERSION>
+
 ## Objetivo
 
 [Describir en una o dos frases qué se quiere lograr con este proyecto.]

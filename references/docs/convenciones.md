@@ -130,7 +130,37 @@ proyectos/app-taller-mecanico/
 | `wrangler.jsonc` | Configuración del Worker, assets y bindings (D1, R2, KV). | Configuración del servidor. |
 | `package.json` | Dependencias y scripts. | `composer.json`. |
 
-Regla de flujo: request → middleware → ruta → controlador → modelo/servicio → vista → respuesta HTML.
+### Contratos de capas (qué sí y qué no)
+
+| Capa | Sí puede | No puede |
+| --- | --- | --- |
+| `src/routes.js` | Mapear URL → controlador (+ middlewares) | Lógica, SQL, HTML |
+| `src/controllers/` | Orquestar: request → modelo/servicio → vista | SQL directo, HTML inline, lógica reusable (va en servicios) |
+| `src/models/` | Acceso D1 de su entidad, siempre con `tenant_id` | HTTP, vistas, lógica de negocio compleja (va en servicios) |
+| `src/services/` | Lógica reusable compartida (hash, email, cálculos, PDFs) | Request/response, SQL directo (usa modelos), HTML |
+| `src/views/` | Solo presentación con datos listos | Queries, lógica de negocio, acceso a `env` |
+| `src/middleware/` | Transversal: sesión, tenant, auth | Lógica de negocio |
+| `src/config.js` | Leer `env` + constantes | Todo lo demás |
+
+Reuso (DRY): si dos controladores necesitan lo mismo → un servicio; copiar bloques entre archivos está prohibido; el layout compartido va en `views/layouts/` y las clases CSS compartidas en `public/css/styles.css` (mostradas en `public/galeria.html`).
+
+Bien (el controlador orquesta, el modelo consulta, el servicio envía):
+
+```js
+// El controlador pide datos al modelo y el envío al servicio.
+const user = await usuariosModel.porEmail(db, tenantId, email);
+await emailService.enviarBienvenida(user.email);
+return c.html(VistaOk({ user }));
+```
+
+Mal (SQL dentro del controlador):
+
+```js
+// NO hacer: el SQL vive en el modelo, no en el controlador.
+const user = await db.prepare("SELECT * FROM usuarios WHERE email = ?").bind(email).first();
+```
+
+Regla de flujo: request → middleware → ruta → controlador → modelo/servicio → vista → respuesta HTML; las capas solo se comunican con sus vecinas según estos contratos.
 
 ## 5. Estructura combinada
 

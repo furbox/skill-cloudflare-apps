@@ -210,5 +210,61 @@ test_database_id_untouched
 test_default_root
 test_default_root_inside_proyectos
 
+test_app_esqueleto() {
+  root=$(mktemp -d)
+  salida=$(bash "$SCAFFOLD" app app-taller --root "$root" 2>&1)
+  codigo=$?
+  if [ "$codigo" -ne 0 ]; then
+    fail "scaffold app para esqueleto sale con codigo $codigo: $salida"
+    rm -rf "$root"
+    return
+  fi
+  base="$root/app-taller"
+  for f in tsconfig.json public/js/vendor/htmx.min.js public/js/vendor/alpine.min.js public/galeria.html public/css/styles.css; do
+    if [ -e "$base/$f" ]; then
+      pass "existe $f"
+    else
+      fail "falta $base/$f"
+    fi
+  done
+  if grep -q '"jsxImportSource": "hono/jsx"' "$base/tsconfig.json"; then
+    pass "tsconfig trae jsxImportSource"
+  else
+    fail "tsconfig sin jsxImportSource"
+  fi
+  if grep -q 'css/styles.css' "$base/public/galeria.html" && ! grep -q 'http' "$base/public/galeria.html"; then
+    pass "galeria enlaza solo css local"
+  else
+    fail "galeria con enlaces no locales"
+  fi
+  if grep -q '"hono": "4.13.23"' "$base/package.json" && grep -q '"wrangler": "4.169.1"' "$base/package.json"; then
+    pass "package.json mantiene hono/wrangler pinneados"
+  else
+    fail "package.json perdió los pins"
+  fi
+  rm -rf "$root"
+}
+
+test_app_esqueleto
+
+test_version_stamp() {
+  root=$(mktemp -d)
+  salida=$(bash "$SCAFFOLD" web web-docu --root "$root" 2>&1)
+  codigo=$?
+  if [ "$codigo" -ne 0 ]; then
+    fail "scaffold para version sale con codigo $codigo: $salida"
+    rm -rf "$root"
+    return
+  fi
+  if grep -Eq 'crear-proyecto-cloudflare v[0-9]+\.[0-9]+\.[0-9]+' "$root/web-docu/TAREAS.md"; then
+    pass "TAREAS trae la version estampada"
+  else
+    fail "TAREAS sin version estampada"
+  fi
+  rm -rf "$root"
+}
+
+test_version_stamp
+
 printf 'resumen: %s ok, %s fallas\n' "$pasadas" "$fallidas"
 [ "$fallidas" -eq 0 ]

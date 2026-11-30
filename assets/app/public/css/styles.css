@@ -1,0 +1,172 @@
+/* Tema oscuro minimalista para apps: superficies planas y foco visible. */
+/* Lo usan las vistas hono/jsx y public/galeria.html vía el <link> a css/styles.css. */
+/* CSS escrito a mano, sin build; tokens propios del esqueleto app. */
+
+:root {
+  color-scheme: dark;
+  --fondo: #0e0f13;
+  --panel: #16181d;
+  --borde: #262932;
+  --texto: #e8eaf0;
+  --tenue: #9aa0ae;
+  --acento: #6ea8fe;
+  --ok: #7bd88f;
+  --error: #ff7b7b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  line-height: 1.6;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--borde);
+  background: var(--panel);
+}
+
+.marca {
+  font-family: ui-monospace, monospace;
+  font-weight: bold;
+  text-decoration: none;
+  color: var(--texto);
+  white-space: nowrap;
+}
+
+.barra nav {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+main {
+  max-width: 52rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+.tarjeta {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+  max-width: 28rem;
+}
+
+label {
+  display: block;
+  margin: 0.75rem 0;
+}
+
+input,
+select {
+  display: block;
+  width: 100%;
+  margin-top: 0.25rem;
+  padding: 0.5rem 0.6rem;
+  font-size: 1rem;
+  color: var(--texto);
+  background: var(--fondo);
+  border: 1px solid var(--borde);
+  border-radius: 0.35rem;
+}
+
+button,
+.boton {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+  color: #0b0c10;
+  background: var(--acento);
+  border: 1px solid transparent;
+  border-radius: 0.35rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+  background: var(--panel);
+}
+
+th,
+td {
+  border: 1px solid var(--borde);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+}
+
+code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.9em;
+}
+
+pre {
+  background: var(--panel);
+  border: 1px solid var(--borde);
+  padding: 0.75rem;
+  overflow-x: auto;
+}
+
+kbd {
+  border: 1px solid var(--borde);
+  border-radius: 0.25rem;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.8rem;
+  color: var(--tenue);
+  font-family: inherit;
+}
+
+.ayuda {
+  color: var(--tenue);
+  font-size: 0.85rem;
+}
+
+.error {
+  color: var(--error);
+}
+
+a {
+  color: var(--acento);
+}
+
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 2px;
+}
+
+@media (max-width: 800px) {
+  .barra {
+    flex-wrap: wrap;
+  }
+
+  main {
+    padding: 1rem 1rem 3rem;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
