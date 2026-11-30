@@ -1,5 +1,7 @@
 # ¿Cuándo uso una web, una app o las dos?
 
+_Última revisión: 2026-11-30._
+
 Las reglas de este documento se aplican a los proyectos que viven en `proyectos/` según [`./convenciones.md`](./convenciones.md).
 
 ## 1. La regla en una frase
@@ -21,7 +23,7 @@ Respondé sí o no. Con un solo sí en las preguntas 1 a 6, necesitás una app (
 Cómo leer el resultado:
 
 - Si todo es no → **web**.
-- Si algún sí en 1 a 6 → **app**. Si además hay un sitio público (landing, catálogo, institucional), → **web-app**.
+- Si algún sí en 1 a 6 → **app**. Si además hay un sitio público (landing, catálogo, institucional) → **web-app**.
 - Si solo la 7 es sí → sigue siendo **web**, pero con una app chica de edición al lado (o una app si la edición es frecuente). Ver sección 5.
 
 **Caso "formulario de contacto":** sigue siendo **web**. Un Worker mínimo recibe el formulario y envía el email, sin base de datos. Si el destino es una casilla tuya o del cliente, alcanza con Email Service (en Free solo entrega a direcciones verificadas de la cuenta); si el email va a usuarios arbitrarios se usa Resend desde el Worker.

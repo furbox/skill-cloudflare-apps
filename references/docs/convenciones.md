@@ -1,5 +1,7 @@
 # Convenciones de proyectos
 
+_Última revisión: 2026-11-30._
+
 ## 1. Dónde viven los proyectos
 
 Todo proyecto vive dentro de `proyectos/` en la raíz del repo. Nada de proyectos fuera de ahí: ni carpetas sueltas en la raíz, ni un proyecto dentro de otro proyecto.
@@ -215,4 +217,4 @@ Todo proyecto trae un `README.md` (en el combinado vive en la raíz, ver secció
 
 ## 9. Relación con el skill
 
-El skill `crear-proyecto-cloudflare` (`.agents/skills/crear-proyecto-cloudflare/`) aplica estas convenciones al crear un proyecto; criterios para elegir tipo de proyecto en [cuando-usar-cada-stack.md](./cuando-usar-cada-stack.md) y decisiones del stack en [stack.md](./stack.md).
+El skill `crear-proyecto-cloudflare` (`.agents/skills/crear-proyecto-cloudflare/` ([GitHub](https://github.com/furbox/skill-cloudflare-apps))) aplica estas convenciones al crear un proyecto; criterios para elegir tipo de proyecto en [cuando-usar-cada-stack.md](./cuando-usar-cada-stack.md) y decisiones del stack en [stack.md](./stack.md).

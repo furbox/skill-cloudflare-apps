@@ -120,14 +120,14 @@ Contenido en D1 + un admin Hono/HTMX con CRUD. El sitio estático lee un JSON de
 | Cuenta: solo la del desarrollador; se pagará cuando el volumen lo pida | Cerrada |
 | Email a usuarios finales: proveedor externo con free tier (Resend) | Cerrada |
 | Frontend: HTMX + Alpine, islas por excepción, adopción progresiva | Cerrada |
-| Plantilla base de los proyectos: la crea el skill `crear-proyecto-cloudflare` siguiendo `convenciones.md` | Pendiente |
+| Plantilla base de los proyectos: la crea el skill `crear-proyecto-cloudflare` ([GitHub](https://github.com/furbox/skill-cloudflare-apps)) siguiendo `convenciones.md` | Cerrada |
 
 ## 11. Fuentes
 
 - Límites de Cloudflare: [`cloudflare-free-tier.md`](./cloudflare-free-tier.md).
-- HTMX: <https://htmx.org/>, <https://htmx.org/extensions/>, <https://htmx.org/extensions/ws/>, <https://htmx.org/extensions/sse/>, <https://github.com/bigskysoftware/htmx> (LICENSE: Zero-Clause BSD; versión 2.0.11 verificada el 30-nov-2026).
+- HTMX: <https://htmx.org/>, <https://htmx.org/extensions/>, <https://htmx.org/extensions/ws/>, <https://htmx.org/extensions/sse/>, <https://github.com/bigskysoftware/htmx> (LICENSE: Zero-Clause BSD; `package.json` de htmx en GitHub: 2.0.11; verificados el 30-nov-2026).
 - Hono: <https://hono.dev/>.
 - Resend: <https://resend.com/pricing> (3.000/mes, 100/día; verificado el 30-nov-2026). Brevo: <https://www.brevo.com/pricing/> (plan free permanente; número diario no capturado).
 - Opciones de frontend: evaluación propia sobre los límites de `cloudflare-free-tier.md`; Hotwire: <https://turbo.hotwired.dev/>.
 - Convenciones de proyectos: [convenciones.md](./convenciones.md) y [cuando-usar-cada-stack.md](./cuando-usar-cada-stack.md).
-- Skill: `SKILL.md` (raíz de este repositorio).
+- Skill: `SKILL.md` (raíz de este repositorio) ([GitHub](https://github.com/furbox/skill-cloudflare-apps)).
