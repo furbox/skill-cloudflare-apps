@@ -180,6 +180,24 @@ test_fecha_compatibilidad() {
   rm -rf "$root"
 }
 
+test_default_root_inside_proyectos() {
+  # Si el cwd ya es una carpeta proyectos, el scaffold crea ahí sin anidar.
+  trabajo=$(mktemp -d)
+  mkdir -p "$trabajo/proyectos"
+  salida=$(cd "$trabajo/proyectos" && bash "$SCAFFOLD" web web-falsa 2>&1)
+  codigo=$?
+  if [ "$codigo" -ne 0 ]; then
+    fail "raiz dentro de proyectos sale con codigo $codigo: $salida"
+  elif [ ! -e "$trabajo/proyectos/web-falsa/TAREAS.md" ]; then
+    fail "dentro de proyectos no creo $trabajo/proyectos/web-falsa"
+  elif [ -e "$trabajo/proyectos/proyectos" ]; then
+    fail "dentro de proyectos se anidó proyectos/proyectos"
+  else
+    pass "dentro de proyectos crea sin anidar"
+  fi
+  rm -rf "$trabajo"
+}
+
 test_valid_web
 test_valid_app
 test_valid_webapp
@@ -190,6 +208,7 @@ test_placeholders_replaced
 test_fecha_compatibilidad
 test_database_id_untouched
 test_default_root
+test_default_root_inside_proyectos
 
 printf 'resumen: %s ok, %s fallas\n' "$pasadas" "$fallidas"
 [ "$fallidas" -eq 0 ]

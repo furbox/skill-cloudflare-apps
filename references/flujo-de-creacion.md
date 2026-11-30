@@ -5,14 +5,15 @@ Se lee junto a los documentos del proyecto antes de crear nada: usa `references/
 
 El scaffold de los tipos estándar lo genera el script de la skill; el agente
 solo completa `TAREAS.md` y `README.md` y no crea nada más a mano para esos
-tipos. Regla única: pararse en la raíz del proyecto (donde debe crearse
-`proyectos/`) e invocar `bash <ruta-a-la-skill>/scripts/scaffold.sh <tipo> <nombre>`,
-donde `<ruta-a-la-skill>` es el directorio de la skill; sin `--root` crea bajo
-`$PWD/proyectos`. La variante Astro (b) sigue manual porque requiere `bun create`.
+tipos. Regla única: pararse en la raíz del proyecto o dentro de su carpeta `proyectos/`
+e invocar `bash <ruta-a-la-skill>/scripts/scaffold.sh <tipo> <nombre>`,
+donde `<ruta-a-la-skill>` es el directorio de la skill; crea bajo `$PWD/proyectos`,
+o bajo `$PWD` si ya estás dentro de `proyectos/`. Si estás dentro de otra carpeta
+de proyecto, pasa `--root` con la ruta a `proyectos/` explícitamente. La variante Astro (b) sigue manual porque requiere `bun create`.
 
 ## (a) Web con HTML + Tailwind (por script)
 
-1. Pararse en la raíz del proyecto y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web web-<nombre>` (crea bajo `$PWD/proyectos`; agregar `--root <dir>` solo en pruebas).
+1. Pararse en la raíz del proyecto o dentro de su carpeta `proyectos/` y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web web-<nombre>` (crea bajo `$PWD/proyectos`, o bajo `$PWD` si ya estás en `proyectos/`; agregar `--root <dir>` solo en pruebas o desde otra carpeta).
 2. El script crea `proyectos/web-<nombre>/` con `TAREAS.md`, `README.md`, `wrangler.jsonc`, `public/index.html`, `public/css/styles.css`, `public/js/.gitkeep` y `public/img/.gitkeep`, con los marcadores `<nombre>` ya reemplazados.
 3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
 4. Completar `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md`.
@@ -27,7 +28,7 @@ donde `<ruta-a-la-skill>` es el directorio de la skill; sin `--root` crea bajo
 
 ## (c) App con Hono + D1 tipo MVC (por script)
 
-1. Pararse en la raíz del proyecto y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh app app-<nombre>` (crea bajo `$PWD/proyectos`; agregar `--root <dir>` solo en pruebas).
+1. Pararse en la raíz del proyecto o dentro de su carpeta `proyectos/` y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh app app-<nombre>` (crea bajo `$PWD/proyectos`, o bajo `$PWD` si ya estás en `proyectos/`; agregar `--root <dir>` solo en pruebas o desde otra carpeta).
 2. El script crea `proyectos/app-<nombre>/` con `TAREAS.md`, `README.md`, `wrangler.jsonc`, `package.json`, `src/` (`index.js`, `config.js`, `routes.js`), `migrations/0001_inicial.sql`, `test/index.test.js`, `public/` y las carpetas vacías `src/controllers/`, `src/models/`, `src/views/layouts/`, `src/middleware/`, `src/services/` (con `.gitkeep`), con los marcadores `<nombre>` ya reemplazados.
 3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
 4. Completar `TAREAS.md` (Objetivo, Tipo, Stack, tareas) y `README.md`.
@@ -35,7 +36,7 @@ donde `<ruta-a-la-skill>` es el directorio de la skill; sin `--root` crea bajo
 
 ## (d) Proyecto combinado web-app (por script)
 
-1. Pararse en la raíz del proyecto y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web-app web-app-<nombre>` (crea bajo `$PWD/proyectos`; agregar `--root <dir>` solo en pruebas).
+1. Pararse en la raíz del proyecto o dentro de su carpeta `proyectos/` y ejecutar `bash <ruta-a-la-skill>/scripts/scaffold.sh web-app web-app-<nombre>` (crea bajo `$PWD/proyectos`, o bajo `$PWD` si ya estás en `proyectos/`; agregar `--root <dir>` solo en pruebas o desde otra carpeta).
 2. El script crea `proyectos/web-app-<nombre>/` con `TAREAS.md` y `README.md` en la raíz, el layout web bajo `web/` (flujo (a)) y el layout app bajo `app/` (flujo (c)).
 3. Si sale distinto de 0, detenerse y reportar sin crear nada más.
 4. Completar el `TAREAS.md` raíz y el `README.md` raíz.
@@ -44,6 +45,7 @@ donde `<ruta-a-la-skill>` es el directorio de la skill; sin `--root` crea bajo
 ## Checklist de verificación
 
 - El proyecto vive dentro de `proyectos/` y el nombre lleva el prefijo correcto en kebab-case.
+- Si estás dentro de otra carpeta de proyecto (ni la raíz ni `proyectos/`), pasa `--root` con la ruta a `proyectos/` explícitamente.
 - `TAREAS.md` existe y se creó primero, con Objetivo, Tipo, Stack y tareas completos.
 - `scripts/validar-cabeceras.sh proyectos/<nombre>` sale 0 (validar → corregir → re-verificar).
 - `README.md` existe y cubre el mínimo de `docs/convenciones.md` (o `references/docs/convenciones.md`) sección 8.

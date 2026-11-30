@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Crea el scaffold de un proyecto web, app o web-app desde los esqueletos de assets/.
 # Uso: bash scripts/scaffold.sh <tipo> <nombre> [--root <dir>]; no instala dependencias.
-# Sin --root crea bajo $PWD/proyectos (el proyecto donde se ejecuta); si falta, la crea.
+# Sin --root crea bajo $PWD/proyectos; si el cwd ya es una carpeta proyectos, crea ahí sin anidar. Si falta, la crea.
 # Los marcadores <nombre> se reemplazan por el proyecto; <database-id-pendiente> queda intacto.
 
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
@@ -18,7 +18,11 @@ fi
 tipo="$1"
 nombre="$2"
 shift 2
-root="$PWD/proyectos"
+if [ "$(basename "$PWD")" = "proyectos" ]; then
+  root="$PWD"
+else
+  root="$PWD/proyectos"
+fi
 
 while [ "$#" -gt 0 ]; do
   case "$1" in
