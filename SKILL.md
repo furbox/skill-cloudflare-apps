@@ -25,6 +25,7 @@ Actívate cuando el usuario pida crear un proyecto web o app (scaffold) en este 
 10. Escribe documentación y comentarios en español e identificadores, archivos y carpetas en inglés porque así lo fija `docs/convenciones.md`.
 11. No copies versiones, precios ni límites porque caducan; cita `docs/cloudflare-free-tier.md` y `docs/stack.md`.
 12. Usa siempre `web`, `app`, `web-app`, `scaffold`, `TAREAS.md` y `tenant_id` según `references/glosario.md` porque los sinónimos rompen la activación.
+13. Tras cualquier cambio en la skill (`scripts/`, `assets/`, `references/` o este `SKILL.md`), corre ambas suites en ambas copias (`scripts/tests/scaffold.test.sh` y `scripts/tests/validar-cabeceras.sh` en la skill local y en `skills-dist/`) y exige exit 0 en las cuatro antes de reportar, porque una skill sin verificar distribuye scaffolds rotos.
 
 ## Decision Gates
 
@@ -48,7 +49,7 @@ Actívate cuando el usuario pida crear un proyecto web o app (scaffold) en este 
 
 ## Output Contract
 
-Devuelve: árbol creado, tipo y nombre, preguntas y respuestas, salidas de ambos scripts con la del validador, lo NO ejecutado (installs, tests, deploy) con pasos siguientes (`bun install`, `wrangler dev`), y riesgos residuales.
+Devuelve: árbol creado, tipo y nombre, preguntas y respuestas, salidas de ambos scripts con la del validador, lo NO ejecutado (installs, tests, deploy) con pasos siguientes (`bun install`, `wrangler dev`), y riesgos residuales. Un reporte sin los cuatro exit codes y sus líneas de resumen está incompleto y no debe entregarse.
 
 ## References
 
