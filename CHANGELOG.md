@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.3.0 — 2026-12-08
+
+CLI-first and harness audit: short trigger description, imperative hard rules, single docs fallback, `<ruta-a-la-skill>` path fix, project verification vs skill suites split, `frontend-design` + `playwright-cli` + `cognitive-doc-design` loading, Astro via user-run `bun create astro@latest`, `TAREAS.md` Spanish-allowed, explicit CLI rule (`bash`, `bun`, `wrangler`, `playwright-cli`).
+
 ## 1.2.0 — 2026-11-30
 
 Full-English release: translated skill core, references, English mirrors of docs, templates, skeletons, scripts and tests; bilingual triggers kept so Spanish requests still activate. Public repo now English-first, local workflow unchanged.
